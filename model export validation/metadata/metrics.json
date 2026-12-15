@@ -1,0 +1,1498 @@
+{
+  "svm_hist_original": {
+    "test_accuracy": 0.7422489588153632,
+    "val_accuracy": null,
+    "best_epoch": null,
+    "classes": {
+      "0": {
+        "precision": 0.7281,
+        "recall": 0.9569,
+        "f1": 0.827,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.8198,
+        "recall": 0.3545,
+        "f1": 0.495,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.7739,
+      "recall": 0.6557,
+      "f1": 0.661
+    },
+    "weighted_avg": {
+      "precision": 0.7608,
+      "recall": 0.7423,
+      "f1": 0.7087
+    },
+    "confusion_matrix": [
+      [
+        1331,
+        60
+      ],
+      [
+        497,
+        273
+      ]
+    ],
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "evaluasi test set pada model .joblib export"
+  },
+  "svm_hog_original": {
+    "test_accuracy": 0.6774641369736233,
+    "val_accuracy": null,
+    "best_epoch": null,
+    "classes": {
+      "0": {
+        "precision": 0.7335,
+        "recall": 0.7836,
+        "f1": 0.7577,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.5541,
+        "recall": 0.4857,
+        "f1": 0.5177,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.6438,
+      "recall": 0.6346,
+      "f1": 0.6377
+    },
+    "weighted_avg": {
+      "precision": 0.6696,
+      "recall": 0.6775,
+      "f1": 0.6722
+    },
+    "confusion_matrix": [
+      [
+        1090,
+        301
+      ],
+      [
+        396,
+        374
+      ]
+    ],
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "evaluasi test set pada model .joblib export"
+  },
+  "svm_lbp_original": {
+    "test_accuracy": 0.6436834798704304,
+    "val_accuracy": null,
+    "best_epoch": null,
+    "classes": {
+      "0": {
+        "precision": 0.6437,
+        "recall": 1.0,
+        "f1": 0.7832,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.3219,
+      "recall": 0.5,
+      "f1": 0.3916
+    },
+    "weighted_avg": {
+      "precision": 0.4143,
+      "recall": 0.6437,
+      "f1": 0.5041
+    },
+    "confusion_matrix": [
+      [
+        1391,
+        0
+      ],
+      [
+        770,
+        0
+      ]
+    ],
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "evaluasi test set pada model .joblib export"
+  },
+  "svm_hist_colorshift": {
+    "test_accuracy": 0.7385469689958353,
+    "val_accuracy": null,
+    "best_epoch": null,
+    "classes": {
+      "0": {
+        "precision": 0.7252,
+        "recall": 0.9561,
+        "f1": 0.8248,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.8135,
+        "recall": 0.3455,
+        "f1": 0.485,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.7693,
+      "recall": 0.6508,
+      "f1": 0.6549
+    },
+    "weighted_avg": {
+      "precision": 0.7567,
+      "recall": 0.7385,
+      "f1": 0.7037
+    },
+    "confusion_matrix": [
+      [
+        1330,
+        61
+      ],
+      [
+        504,
+        266
+      ]
+    ],
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "evaluasi test set pada model .joblib export"
+  },
+  "svm_hog_colorshift": {
+    "test_accuracy": 0.6760758907913004,
+    "val_accuracy": null,
+    "best_epoch": null,
+    "classes": {
+      "0": {
+        "precision": 0.7323,
+        "recall": 0.7829,
+        "f1": 0.7568,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.5519,
+        "recall": 0.4831,
+        "f1": 0.5152,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.6421,
+      "recall": 0.633,
+      "f1": 0.636
+    },
+    "weighted_avg": {
+      "precision": 0.668,
+      "recall": 0.6761,
+      "f1": 0.6707
+    },
+    "confusion_matrix": [
+      [
+        1089,
+        302
+      ],
+      [
+        398,
+        372
+      ]
+    ],
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "evaluasi test set pada model .joblib export"
+  },
+  "svm_lbp_colorshift": {
+    "test_accuracy": 0.6436834798704304,
+    "val_accuracy": null,
+    "best_epoch": null,
+    "classes": {
+      "0": {
+        "precision": 0.6437,
+        "recall": 1.0,
+        "f1": 0.7832,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.3219,
+      "recall": 0.5,
+      "f1": 0.3916
+    },
+    "weighted_avg": {
+      "precision": 0.4143,
+      "recall": 0.6437,
+      "f1": 0.5041
+    },
+    "confusion_matrix": [
+      [
+        1391,
+        0
+      ],
+      [
+        770,
+        0
+      ]
+    ],
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "evaluasi test set pada model .joblib export"
+  },
+  "svm_hist_contrast": {
+    "test_accuracy": 0.7390097177232763,
+    "val_accuracy": null,
+    "best_epoch": null,
+    "classes": {
+      "0": {
+        "precision": 0.7261,
+        "recall": 0.9547,
+        "f1": 0.8249,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.8102,
+        "recall": 0.3494,
+        "f1": 0.4882,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.7681,
+      "recall": 0.6521,
+      "f1": 0.6565
+    },
+    "weighted_avg": {
+      "precision": 0.7561,
+      "recall": 0.739,
+      "f1": 0.7049
+    },
+    "confusion_matrix": [
+      [
+        1328,
+        63
+      ],
+      [
+        501,
+        269
+      ]
+    ],
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "evaluasi test set pada model .joblib export"
+  },
+  "svm_hog_contrast": {
+    "test_accuracy": 0.6760758907913004,
+    "val_accuracy": null,
+    "best_epoch": null,
+    "classes": {
+      "0": {
+        "precision": 0.729,
+        "recall": 0.7908,
+        "f1": 0.7586,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.5537,
+        "recall": 0.4688,
+        "f1": 0.5077,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.6413,
+      "recall": 0.6298,
+      "f1": 0.6332
+    },
+    "weighted_avg": {
+      "precision": 0.6665,
+      "recall": 0.6761,
+      "f1": 0.6692
+    },
+    "confusion_matrix": [
+      [
+        1100,
+        291
+      ],
+      [
+        409,
+        361
+      ]
+    ],
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "evaluasi test set pada model .joblib export"
+  },
+  "svm_lbp_contrast": {
+    "test_accuracy": 0.6436834798704304,
+    "val_accuracy": null,
+    "best_epoch": null,
+    "classes": {
+      "0": {
+        "precision": 0.6437,
+        "recall": 1.0,
+        "f1": 0.7832,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.3219,
+      "recall": 0.5,
+      "f1": 0.3916
+    },
+    "weighted_avg": {
+      "precision": 0.4143,
+      "recall": 0.6437,
+      "f1": 0.5041
+    },
+    "confusion_matrix": [
+      [
+        1391,
+        0
+      ],
+      [
+        770,
+        0
+      ]
+    ],
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "evaluasi test set pada model .joblib export"
+  },
+  "svm_hist_rotate": {
+    "test_accuracy": 0.7417862100879222,
+    "val_accuracy": null,
+    "best_epoch": null,
+    "classes": {
+      "0": {
+        "precision": 0.7277,
+        "recall": 0.9569,
+        "f1": 0.8267,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.8193,
+        "recall": 0.3532,
+        "f1": 0.4936,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.7735,
+      "recall": 0.6551,
+      "f1": 0.6602
+    },
+    "weighted_avg": {
+      "precision": 0.7603,
+      "recall": 0.7418,
+      "f1": 0.708
+    },
+    "confusion_matrix": [
+      [
+        1331,
+        60
+      ],
+      [
+        498,
+        272
+      ]
+    ],
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "evaluasi test set pada model .joblib export"
+  },
+  "svm_hog_rotate": {
+    "test_accuracy": 0.6742248958815363,
+    "val_accuracy": null,
+    "best_epoch": null,
+    "classes": {
+      "0": {
+        "precision": 0.7244,
+        "recall": 0.7973,
+        "f1": 0.7591,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.5524,
+        "recall": 0.4519,
+        "f1": 0.4971,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.6384,
+      "recall": 0.6246,
+      "f1": 0.6281
+    },
+    "weighted_avg": {
+      "precision": 0.6631,
+      "recall": 0.6742,
+      "f1": 0.6657
+    },
+    "confusion_matrix": [
+      [
+        1109,
+        282
+      ],
+      [
+        422,
+        348
+      ]
+    ],
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "evaluasi test set pada model .joblib export"
+  },
+  "svm_lbp_rotate": {
+    "test_accuracy": 0.6436834798704304,
+    "val_accuracy": null,
+    "best_epoch": null,
+    "classes": {
+      "0": {
+        "precision": 0.6437,
+        "recall": 1.0,
+        "f1": 0.7832,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.3219,
+      "recall": 0.5,
+      "f1": 0.3916
+    },
+    "weighted_avg": {
+      "precision": 0.4143,
+      "recall": 0.6437,
+      "f1": 0.5041
+    },
+    "confusion_matrix": [
+      [
+        1391,
+        0
+      ],
+      [
+        770,
+        0
+      ]
+    ],
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "evaluasi test set pada model .joblib export"
+  },
+  "cnn_original": {
+    "test_accuracy": 0.821842,
+    "val_accuracy": 0.8309433962264151,
+    "best_epoch": 5,
+    "classes": {
+      "0": {
+        "precision": 0.8743,
+        "recall": 0.8447,
+        "f1": 0.8592,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7356,
+        "recall": 0.7805,
+        "f1": 0.7574,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.805,
+      "recall": 0.8126,
+      "f1": 0.8083
+    },
+    "weighted_avg": {
+      "precision": 0.8249,
+      "recall": 0.8218,
+      "f1": 0.8229
+    },
+    "confusion_matrix": [
+      [
+        1175,
+        216
+      ],
+      [
+        169,
+        601
+      ]
+    ],
+    "checkpoint_test_accuracy": 0.8218417399352151,
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "checkpoint .pt (val/epoch) + evaluasi test set bobot .pt",
+    "report_reference": {
+      "val_accuracy": 0.8257,
+      "test_accuracy": 0.82
+    },
+    "metrics_mismatch": false
+  },
+  "cnn_colorshift": {
+    "test_accuracy": 0.819991,
+    "val_accuracy": 0.819622641509434,
+    "best_epoch": 4,
+    "classes": {
+      "0": {
+        "precision": 0.8139,
+        "recall": 0.9339,
+        "f1": 0.8698,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.8372,
+        "recall": 0.6143,
+        "f1": 0.7086,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.8256,
+      "recall": 0.7741,
+      "f1": 0.7892
+    },
+    "weighted_avg": {
+      "precision": 0.8222,
+      "recall": 0.82,
+      "f1": 0.8124
+    },
+    "confusion_matrix": [
+      [
+        1299,
+        92
+      ],
+      [
+        297,
+        473
+      ]
+    ],
+    "checkpoint_test_accuracy": 0.8199907450254512,
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "checkpoint .pt (val/epoch) + evaluasi test set bobot .pt",
+    "report_reference": {
+      "val_accuracy": 0.8226,
+      "test_accuracy": 0.8269
+    },
+    "metrics_mismatch": true
+  },
+  "cnn_contrast": {
+    "test_accuracy": 0.819991,
+    "val_accuracy": 0.8188679245283019,
+    "best_epoch": 4,
+    "classes": {
+      "0": {
+        "precision": 0.8436,
+        "recall": 0.8843,
+        "f1": 0.8635,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.771,
+        "recall": 0.7039,
+        "f1": 0.7359,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.8073,
+      "recall": 0.7941,
+      "f1": 0.7997
+    },
+    "weighted_avg": {
+      "precision": 0.8177,
+      "recall": 0.82,
+      "f1": 0.818
+    },
+    "confusion_matrix": [
+      [
+        1230,
+        161
+      ],
+      [
+        228,
+        542
+      ]
+    ],
+    "checkpoint_test_accuracy": 0.8199907450254512,
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "checkpoint .pt (val/epoch) + evaluasi test set bobot .pt",
+    "report_reference": {
+      "val_accuracy": 0.8158,
+      "test_accuracy": 0.8098
+    },
+    "metrics_mismatch": true
+  },
+  "cnn_rotate": {
+    "test_accuracy": 0.826469,
+    "val_accuracy": 0.8271698113207547,
+    "best_epoch": 4,
+    "classes": {
+      "0": {
+        "precision": 0.8538,
+        "recall": 0.8814,
+        "f1": 0.8674,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7724,
+        "recall": 0.7273,
+        "f1": 0.7492,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.8131,
+      "recall": 0.8043,
+      "f1": 0.8083
+    },
+    "weighted_avg": {
+      "precision": 0.8248,
+      "recall": 0.8265,
+      "f1": 0.8253
+    },
+    "confusion_matrix": [
+      [
+        1226,
+        165
+      ],
+      [
+        210,
+        560
+      ]
+    ],
+    "checkpoint_test_accuracy": 0.8264692272096251,
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "checkpoint .pt (val/epoch) + evaluasi test set bobot .pt",
+    "report_reference": {
+      "val_accuracy": 0.8279,
+      "test_accuracy": 0.8265
+    },
+    "metrics_mismatch": false
+  },
+  "resnet_original": {
+    "test_accuracy": 0.822304,
+    "val_accuracy": 0.8218867924528301,
+    "best_epoch": 2,
+    "classes": {
+      "0": {
+        "precision": 0.8302,
+        "recall": 0.9101,
+        "f1": 0.8683,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.8035,
+        "recall": 0.6636,
+        "f1": 0.7269,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.8169,
+      "recall": 0.7869,
+      "f1": 0.7976
+    },
+    "weighted_avg": {
+      "precision": 0.8207,
+      "recall": 0.8223,
+      "f1": 0.8179
+    },
+    "confusion_matrix": [
+      [
+        1266,
+        125
+      ],
+      [
+        259,
+        511
+      ]
+    ],
+    "checkpoint_test_accuracy": 0.8223044886626562,
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "checkpoint .pt (val/epoch) + evaluasi test set bobot .pt",
+    "report_reference": {
+      "val_accuracy": 0.8264,
+      "test_accuracy": 0.8052
+    },
+    "metrics_mismatch": true
+  },
+  "resnet_colorshift": {
+    "test_accuracy": 0.824618,
+    "val_accuracy": 0.8415094339622642,
+    "best_epoch": 3,
+    "classes": {
+      "0": {
+        "precision": 0.8299,
+        "recall": 0.9152,
+        "f1": 0.8704,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.8118,
+        "recall": 0.661,
+        "f1": 0.7287,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.8208,
+      "recall": 0.7881,
+      "f1": 0.7995
+    },
+    "weighted_avg": {
+      "precision": 0.8235,
+      "recall": 0.8246,
+      "f1": 0.8199
+    },
+    "confusion_matrix": [
+      [
+        1273,
+        118
+      ],
+      [
+        261,
+        509
+      ]
+    ],
+    "checkpoint_test_accuracy": 0.8246182322998612,
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "checkpoint .pt (val/epoch) + evaluasi test set bobot .pt",
+    "report_reference": {
+      "val_accuracy": 0.837,
+      "test_accuracy": 0.8232
+    },
+    "metrics_mismatch": false
+  },
+  "resnet_contrast": {
+    "test_accuracy": 0.820453,
+    "val_accuracy": 0.8264150943396227,
+    "best_epoch": 5,
+    "classes": {
+      "0": {
+        "precision": 0.8263,
+        "recall": 0.913,
+        "f1": 0.8675,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.8061,
+        "recall": 0.6532,
+        "f1": 0.7217,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.8162,
+      "recall": 0.7831,
+      "f1": 0.7946
+    },
+    "weighted_avg": {
+      "precision": 0.8191,
+      "recall": 0.8204,
+      "f1": 0.8155
+    },
+    "confusion_matrix": [
+      [
+        1270,
+        121
+      ],
+      [
+        267,
+        503
+      ]
+    ],
+    "checkpoint_test_accuracy": 0.8204534937528922,
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "checkpoint .pt (val/epoch) + evaluasi test set bobot .pt",
+    "report_reference": {
+      "val_accuracy": 0.8287,
+      "test_accuracy": 0.8292
+    },
+    "metrics_mismatch": true
+  },
+  "resnet_rotate": {
+    "test_accuracy": 0.826006,
+    "val_accuracy": 0.8173584905660377,
+    "best_epoch": 4,
+    "classes": {
+      "0": {
+        "precision": 0.8659,
+        "recall": 0.8634,
+        "f1": 0.8647,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7545,
+        "recall": 0.7584,
+        "f1": 0.7565,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.8102,
+      "recall": 0.8109,
+      "f1": 0.8106
+    },
+    "weighted_avg": {
+      "precision": 0.8262,
+      "recall": 0.826,
+      "f1": 0.8261
+    },
+    "confusion_matrix": [
+      [
+        1201,
+        190
+      ],
+      [
+        186,
+        584
+      ]
+    ],
+    "checkpoint_test_accuracy": 0.8260064784821842,
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "checkpoint .pt (val/epoch) + evaluasi test set bobot .pt",
+    "report_reference": {
+      "val_accuracy": 0.8272,
+      "test_accuracy": 0.8121
+    },
+    "metrics_mismatch": true
+  },
+  "vgg_original": {
+    "test_accuracy": 0.827395,
+    "val_accuracy": 0.8339622641509434,
+    "best_epoch": 4,
+    "classes": {
+      "0": {
+        "precision": 0.8254,
+        "recall": 0.9281,
+        "f1": 0.8738,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.8325,
+        "recall": 0.6455,
+        "f1": 0.7271,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.829,
+      "recall": 0.7868,
+      "f1": 0.8004
+    },
+    "weighted_avg": {
+      "precision": 0.8279,
+      "recall": 0.8274,
+      "f1": 0.8215
+    },
+    "confusion_matrix": [
+      [
+        1291,
+        100
+      ],
+      [
+        273,
+        497
+      ]
+    ],
+    "checkpoint_test_accuracy": 0.8273947246645071,
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "checkpoint .pt (val/epoch) + evaluasi test set bobot .pt",
+    "report_reference": {
+      "val_accuracy": 0.8279,
+      "test_accuracy": 0.8205
+    },
+    "metrics_mismatch": true
+  },
+  "vgg_colorshift": {
+    "test_accuracy": 0.83341,
+    "val_accuracy": 0.8392452830188679,
+    "best_epoch": 5,
+    "classes": {
+      "0": {
+        "precision": 0.8376,
+        "recall": 0.9195,
+        "f1": 0.8766,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.8233,
+        "recall": 0.6779,
+        "f1": 0.7436,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.8305,
+      "recall": 0.7987,
+      "f1": 0.8101
+    },
+    "weighted_avg": {
+      "precision": 0.8325,
+      "recall": 0.8334,
+      "f1": 0.8292
+    },
+    "confusion_matrix": [
+      [
+        1279,
+        112
+      ],
+      [
+        248,
+        522
+      ]
+    ],
+    "checkpoint_test_accuracy": 0.8334104581212401,
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "checkpoint .pt (val/epoch) + evaluasi test set bobot .pt",
+    "report_reference": {
+      "val_accuracy": 0.8257,
+      "test_accuracy": 0.8195
+    },
+    "metrics_mismatch": true
+  },
+  "vgg_contrast": {
+    "test_accuracy": 0.830634,
+    "val_accuracy": 0.8324528301886792,
+    "best_epoch": 5,
+    "classes": {
+      "0": {
+        "precision": 0.8246,
+        "recall": 0.936,
+        "f1": 0.8768,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.8471,
+        "recall": 0.6403,
+        "f1": 0.7293,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.8358,
+      "recall": 0.7882,
+      "f1": 0.8031
+    },
+    "weighted_avg": {
+      "precision": 0.8326,
+      "recall": 0.8306,
+      "f1": 0.8242
+    },
+    "confusion_matrix": [
+      [
+        1302,
+        89
+      ],
+      [
+        277,
+        493
+      ]
+    ],
+    "checkpoint_test_accuracy": 0.8306339657565942,
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "checkpoint .pt (val/epoch) + evaluasi test set bobot .pt",
+    "report_reference": {
+      "val_accuracy": 0.8196,
+      "test_accuracy": 0.8149
+    },
+    "metrics_mismatch": true
+  },
+  "vgg_rotate": {
+    "test_accuracy": 0.831559,
+    "val_accuracy": 0.84,
+    "best_epoch": 4,
+    "classes": {
+      "0": {
+        "precision": 0.8639,
+        "recall": 0.8763,
+        "f1": 0.8701,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7707,
+        "recall": 0.7506,
+        "f1": 0.7605,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.8173,
+      "recall": 0.8135,
+      "f1": 0.8153
+    },
+    "weighted_avg": {
+      "precision": 0.8307,
+      "recall": 0.8315,
+      "f1": 0.831
+    },
+    "confusion_matrix": [
+      [
+        1219,
+        172
+      ],
+      [
+        192,
+        578
+      ]
+    ],
+    "checkpoint_test_accuracy": 0.8315594632114761,
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "checkpoint .pt (val/epoch) + evaluasi test set bobot .pt",
+    "report_reference": {
+      "val_accuracy": 0.8332,
+      "test_accuracy": 0.8394
+    },
+    "metrics_mismatch": true
+  },
+  "resnet_lora_original": {
+    "test_accuracy": 0.77603,
+    "val_accuracy": 0.7713207547169811,
+    "best_epoch": 4,
+    "classes": {
+      "0": {
+        "precision": 0.8038,
+        "recall": 0.8627,
+        "f1": 0.8322,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7141,
+        "recall": 0.6195,
+        "f1": 0.6634,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.759,
+      "recall": 0.7411,
+      "f1": 0.7478
+    },
+    "weighted_avg": {
+      "precision": 0.7718,
+      "recall": 0.776,
+      "f1": 0.7721
+    },
+    "confusion_matrix": [
+      [
+        1200,
+        191
+      ],
+      [
+        293,
+        477
+      ]
+    ],
+    "checkpoint_test_accuracy": null,
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "checkpoint .pt (val/epoch) + evaluasi test set bobot .pt",
+    "report_reference": {
+      "val_accuracy": 0.7713,
+      "test_accuracy": 0.776
+    },
+    "metrics_mismatch": false
+  },
+  "resnet_lora_colorshift": {
+    "test_accuracy": 0.778343,
+    "val_accuracy": 0.7720754716981132,
+    "best_epoch": 4,
+    "classes": {
+      "0": {
+        "precision": 0.802,
+        "recall": 0.8706,
+        "f1": 0.8349,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7235,
+        "recall": 0.6117,
+        "f1": 0.6629,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.7628,
+      "recall": 0.7411,
+      "f1": 0.7489
+    },
+    "weighted_avg": {
+      "precision": 0.774,
+      "recall": 0.7783,
+      "f1": 0.7736
+    },
+    "confusion_matrix": [
+      [
+        1211,
+        180
+      ],
+      [
+        299,
+        471
+      ]
+    ],
+    "checkpoint_test_accuracy": null,
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "checkpoint .pt (val/epoch) + evaluasi test set bobot .pt",
+    "report_reference": {
+      "val_accuracy": 0.7721,
+      "test_accuracy": 0.7783
+    },
+    "metrics_mismatch": false
+  },
+  "resnet_lora_contrast": {
+    "test_accuracy": 0.781583,
+    "val_accuracy": 0.7735849056603774,
+    "best_epoch": 5,
+    "classes": {
+      "0": {
+        "precision": 0.8145,
+        "recall": 0.8555,
+        "f1": 0.8345,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7129,
+        "recall": 0.6481,
+        "f1": 0.6789,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.7637,
+      "recall": 0.7518,
+      "f1": 0.7567
+    },
+    "weighted_avg": {
+      "precision": 0.7783,
+      "recall": 0.7816,
+      "f1": 0.7791
+    },
+    "confusion_matrix": [
+      [
+        1190,
+        201
+      ],
+      [
+        271,
+        499
+      ]
+    ],
+    "checkpoint_test_accuracy": null,
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "checkpoint .pt (val/epoch) + evaluasi test set bobot .pt",
+    "report_reference": {
+      "val_accuracy": 0.7736,
+      "test_accuracy": 0.7816
+    },
+    "metrics_mismatch": false
+  },
+  "resnet_lora_rotate": {
+    "test_accuracy": 0.78112,
+    "val_accuracy": 0.7818867924528302,
+    "best_epoch": 5,
+    "classes": {
+      "0": {
+        "precision": 0.8016,
+        "recall": 0.8771,
+        "f1": 0.8376,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7324,
+        "recall": 0.6078,
+        "f1": 0.6643,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.767,
+      "recall": 0.7425,
+      "f1": 0.751
+    },
+    "weighted_avg": {
+      "precision": 0.7769,
+      "recall": 0.7811,
+      "f1": 0.7759
+    },
+    "confusion_matrix": [
+      [
+        1220,
+        171
+      ],
+      [
+        302,
+        468
+      ]
+    ],
+    "checkpoint_test_accuracy": null,
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "checkpoint .pt (val/epoch) + evaluasi test set bobot .pt",
+    "report_reference": {
+      "val_accuracy": 0.7819,
+      "test_accuracy": 0.7811
+    },
+    "metrics_mismatch": false
+  },
+  "vgg_lora_original": {
+    "test_accuracy": 0.807959,
+    "val_accuracy": 0.8158490566037736,
+    "best_epoch": 5,
+    "classes": {
+      "0": {
+        "precision": 0.8615,
+        "recall": 0.8361,
+        "f1": 0.8486,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7189,
+        "recall": 0.7571,
+        "f1": 0.7375,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.7902,
+      "recall": 0.7966,
+      "f1": 0.7931
+    },
+    "weighted_avg": {
+      "precision": 0.8107,
+      "recall": 0.808,
+      "f1": 0.809
+    },
+    "confusion_matrix": [
+      [
+        1163,
+        228
+      ],
+      [
+        187,
+        583
+      ]
+    ],
+    "checkpoint_test_accuracy": null,
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "checkpoint .pt (val/epoch) + evaluasi test set bobot .pt",
+    "report_reference": {
+      "val_accuracy": 0.8158,
+      "test_accuracy": 0.808
+    },
+    "metrics_mismatch": false
+  },
+  "vgg_lora_colorshift": {
+    "test_accuracy": 0.80981,
+    "val_accuracy": 0.8150943396226416,
+    "best_epoch": 4,
+    "classes": {
+      "0": {
+        "precision": 0.8598,
+        "recall": 0.8418,
+        "f1": 0.8507,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7247,
+        "recall": 0.7519,
+        "f1": 0.738,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.7923,
+      "recall": 0.7969,
+      "f1": 0.7944
+    },
+    "weighted_avg": {
+      "precision": 0.8117,
+      "recall": 0.8098,
+      "f1": 0.8105
+    },
+    "confusion_matrix": [
+      [
+        1171,
+        220
+      ],
+      [
+        191,
+        579
+      ]
+    ],
+    "checkpoint_test_accuracy": null,
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "checkpoint .pt (val/epoch) + evaluasi test set bobot .pt",
+    "report_reference": {
+      "val_accuracy": 0.8151,
+      "test_accuracy": 0.8098
+    },
+    "metrics_mismatch": false
+  },
+  "vgg_lora_contrast": {
+    "test_accuracy": 0.811661,
+    "val_accuracy": 0.8166037735849057,
+    "best_epoch": 4,
+    "classes": {
+      "0": {
+        "precision": 0.8545,
+        "recall": 0.8526,
+        "f1": 0.8535,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7348,
+        "recall": 0.7377,
+        "f1": 0.7362,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.7947,
+      "recall": 0.7952,
+      "f1": 0.7949
+    },
+    "weighted_avg": {
+      "precision": 0.8118,
+      "recall": 0.8117,
+      "f1": 0.8117
+    },
+    "confusion_matrix": [
+      [
+        1186,
+        205
+      ],
+      [
+        202,
+        568
+      ]
+    ],
+    "checkpoint_test_accuracy": null,
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "checkpoint .pt (val/epoch) + evaluasi test set bobot .pt",
+    "report_reference": {
+      "val_accuracy": 0.8166,
+      "test_accuracy": 0.8117
+    },
+    "metrics_mismatch": false
+  },
+  "vgg_lora_rotate": {
+    "test_accuracy": 0.807959,
+    "val_accuracy": 0.819622641509434,
+    "best_epoch": 3,
+    "classes": {
+      "0": {
+        "precision": 0.8615,
+        "recall": 0.8361,
+        "f1": 0.8486,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7189,
+        "recall": 0.7571,
+        "f1": 0.7375,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.7902,
+      "recall": 0.7966,
+      "f1": 0.7931
+    },
+    "weighted_avg": {
+      "precision": 0.8107,
+      "recall": 0.808,
+      "f1": 0.809
+    },
+    "confusion_matrix": [
+      [
+        1163,
+        228
+      ],
+      [
+        187,
+        583
+      ]
+    ],
+    "checkpoint_test_accuracy": null,
+    "training_time_seconds": null,
+    "training_loss": null,
+    "validation_loss": null,
+    "source": "checkpoint .pt (val/epoch) + evaluasi test set bobot .pt",
+    "report_reference": {
+      "val_accuracy": 0.8196,
+      "test_accuracy": 0.808
+    },
+    "metrics_mismatch": false
+  }
+}

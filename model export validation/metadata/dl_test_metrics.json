@@ -1,0 +1,782 @@
+{
+  "cnn_original": {
+    "test_accuracy": 0.821842,
+    "classes": {
+      "0": {
+        "precision": 0.8743,
+        "recall": 0.8447,
+        "f1": 0.8592,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7356,
+        "recall": 0.7805,
+        "f1": 0.7574,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.805,
+      "recall": 0.8126,
+      "f1": 0.8083
+    },
+    "weighted_avg": {
+      "precision": 0.8249,
+      "recall": 0.8218,
+      "f1": 0.8229
+    },
+    "confusion_matrix": [
+      [
+        1175,
+        216
+      ],
+      [
+        169,
+        601
+      ]
+    ],
+    "n_test": 2161,
+    "normalization": "0.5"
+  },
+  "cnn_colorshift": {
+    "test_accuracy": 0.819991,
+    "classes": {
+      "0": {
+        "precision": 0.8139,
+        "recall": 0.9339,
+        "f1": 0.8698,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.8372,
+        "recall": 0.6143,
+        "f1": 0.7086,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.8256,
+      "recall": 0.7741,
+      "f1": 0.7892
+    },
+    "weighted_avg": {
+      "precision": 0.8222,
+      "recall": 0.82,
+      "f1": 0.8124
+    },
+    "confusion_matrix": [
+      [
+        1299,
+        92
+      ],
+      [
+        297,
+        473
+      ]
+    ],
+    "n_test": 2161,
+    "normalization": "0.5"
+  },
+  "cnn_contrast": {
+    "test_accuracy": 0.819991,
+    "classes": {
+      "0": {
+        "precision": 0.8436,
+        "recall": 0.8843,
+        "f1": 0.8635,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.771,
+        "recall": 0.7039,
+        "f1": 0.7359,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.8073,
+      "recall": 0.7941,
+      "f1": 0.7997
+    },
+    "weighted_avg": {
+      "precision": 0.8177,
+      "recall": 0.82,
+      "f1": 0.818
+    },
+    "confusion_matrix": [
+      [
+        1230,
+        161
+      ],
+      [
+        228,
+        542
+      ]
+    ],
+    "n_test": 2161,
+    "normalization": "0.5"
+  },
+  "cnn_rotate": {
+    "test_accuracy": 0.826469,
+    "classes": {
+      "0": {
+        "precision": 0.8538,
+        "recall": 0.8814,
+        "f1": 0.8674,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7724,
+        "recall": 0.7273,
+        "f1": 0.7492,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.8131,
+      "recall": 0.8043,
+      "f1": 0.8083
+    },
+    "weighted_avg": {
+      "precision": 0.8248,
+      "recall": 0.8265,
+      "f1": 0.8253
+    },
+    "confusion_matrix": [
+      [
+        1226,
+        165
+      ],
+      [
+        210,
+        560
+      ]
+    ],
+    "n_test": 2161,
+    "normalization": "0.5"
+  },
+  "resnet_original": {
+    "test_accuracy": 0.822304,
+    "classes": {
+      "0": {
+        "precision": 0.8302,
+        "recall": 0.9101,
+        "f1": 0.8683,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.8035,
+        "recall": 0.6636,
+        "f1": 0.7269,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.8169,
+      "recall": 0.7869,
+      "f1": 0.7976
+    },
+    "weighted_avg": {
+      "precision": 0.8207,
+      "recall": 0.8223,
+      "f1": 0.8179
+    },
+    "confusion_matrix": [
+      [
+        1266,
+        125
+      ],
+      [
+        259,
+        511
+      ]
+    ],
+    "n_test": 2161,
+    "normalization": "0.5"
+  },
+  "resnet_colorshift": {
+    "test_accuracy": 0.824618,
+    "classes": {
+      "0": {
+        "precision": 0.8299,
+        "recall": 0.9152,
+        "f1": 0.8704,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.8118,
+        "recall": 0.661,
+        "f1": 0.7287,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.8208,
+      "recall": 0.7881,
+      "f1": 0.7995
+    },
+    "weighted_avg": {
+      "precision": 0.8235,
+      "recall": 0.8246,
+      "f1": 0.8199
+    },
+    "confusion_matrix": [
+      [
+        1273,
+        118
+      ],
+      [
+        261,
+        509
+      ]
+    ],
+    "n_test": 2161,
+    "normalization": "0.5"
+  },
+  "resnet_contrast": {
+    "test_accuracy": 0.820453,
+    "classes": {
+      "0": {
+        "precision": 0.8263,
+        "recall": 0.913,
+        "f1": 0.8675,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.8061,
+        "recall": 0.6532,
+        "f1": 0.7217,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.8162,
+      "recall": 0.7831,
+      "f1": 0.7946
+    },
+    "weighted_avg": {
+      "precision": 0.8191,
+      "recall": 0.8204,
+      "f1": 0.8155
+    },
+    "confusion_matrix": [
+      [
+        1270,
+        121
+      ],
+      [
+        267,
+        503
+      ]
+    ],
+    "n_test": 2161,
+    "normalization": "0.5"
+  },
+  "resnet_rotate": {
+    "test_accuracy": 0.826006,
+    "classes": {
+      "0": {
+        "precision": 0.8659,
+        "recall": 0.8634,
+        "f1": 0.8647,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7545,
+        "recall": 0.7584,
+        "f1": 0.7565,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.8102,
+      "recall": 0.8109,
+      "f1": 0.8106
+    },
+    "weighted_avg": {
+      "precision": 0.8262,
+      "recall": 0.826,
+      "f1": 0.8261
+    },
+    "confusion_matrix": [
+      [
+        1201,
+        190
+      ],
+      [
+        186,
+        584
+      ]
+    ],
+    "n_test": 2161,
+    "normalization": "0.5"
+  },
+  "vgg_original": {
+    "test_accuracy": 0.827395,
+    "classes": {
+      "0": {
+        "precision": 0.8254,
+        "recall": 0.9281,
+        "f1": 0.8738,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.8325,
+        "recall": 0.6455,
+        "f1": 0.7271,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.829,
+      "recall": 0.7868,
+      "f1": 0.8004
+    },
+    "weighted_avg": {
+      "precision": 0.8279,
+      "recall": 0.8274,
+      "f1": 0.8215
+    },
+    "confusion_matrix": [
+      [
+        1291,
+        100
+      ],
+      [
+        273,
+        497
+      ]
+    ],
+    "n_test": 2161,
+    "normalization": "0.5"
+  },
+  "vgg_colorshift": {
+    "test_accuracy": 0.83341,
+    "classes": {
+      "0": {
+        "precision": 0.8376,
+        "recall": 0.9195,
+        "f1": 0.8766,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.8233,
+        "recall": 0.6779,
+        "f1": 0.7436,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.8305,
+      "recall": 0.7987,
+      "f1": 0.8101
+    },
+    "weighted_avg": {
+      "precision": 0.8325,
+      "recall": 0.8334,
+      "f1": 0.8292
+    },
+    "confusion_matrix": [
+      [
+        1279,
+        112
+      ],
+      [
+        248,
+        522
+      ]
+    ],
+    "n_test": 2161,
+    "normalization": "0.5"
+  },
+  "vgg_contrast": {
+    "test_accuracy": 0.830634,
+    "classes": {
+      "0": {
+        "precision": 0.8246,
+        "recall": 0.936,
+        "f1": 0.8768,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.8471,
+        "recall": 0.6403,
+        "f1": 0.7293,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.8358,
+      "recall": 0.7882,
+      "f1": 0.8031
+    },
+    "weighted_avg": {
+      "precision": 0.8326,
+      "recall": 0.8306,
+      "f1": 0.8242
+    },
+    "confusion_matrix": [
+      [
+        1302,
+        89
+      ],
+      [
+        277,
+        493
+      ]
+    ],
+    "n_test": 2161,
+    "normalization": "0.5"
+  },
+  "vgg_rotate": {
+    "test_accuracy": 0.831559,
+    "classes": {
+      "0": {
+        "precision": 0.8639,
+        "recall": 0.8763,
+        "f1": 0.8701,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7707,
+        "recall": 0.7506,
+        "f1": 0.7605,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.8173,
+      "recall": 0.8135,
+      "f1": 0.8153
+    },
+    "weighted_avg": {
+      "precision": 0.8307,
+      "recall": 0.8315,
+      "f1": 0.831
+    },
+    "confusion_matrix": [
+      [
+        1219,
+        172
+      ],
+      [
+        192,
+        578
+      ]
+    ],
+    "n_test": 2161,
+    "normalization": "0.5"
+  },
+  "resnet_lora_original": {
+    "test_accuracy": 0.77603,
+    "classes": {
+      "0": {
+        "precision": 0.8038,
+        "recall": 0.8627,
+        "f1": 0.8322,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7141,
+        "recall": 0.6195,
+        "f1": 0.6634,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.759,
+      "recall": 0.7411,
+      "f1": 0.7478
+    },
+    "weighted_avg": {
+      "precision": 0.7718,
+      "recall": 0.776,
+      "f1": 0.7721
+    },
+    "confusion_matrix": [
+      [
+        1200,
+        191
+      ],
+      [
+        293,
+        477
+      ]
+    ],
+    "n_test": 2161,
+    "normalization": "imagenet"
+  },
+  "resnet_lora_colorshift": {
+    "test_accuracy": 0.778343,
+    "classes": {
+      "0": {
+        "precision": 0.802,
+        "recall": 0.8706,
+        "f1": 0.8349,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7235,
+        "recall": 0.6117,
+        "f1": 0.6629,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.7628,
+      "recall": 0.7411,
+      "f1": 0.7489
+    },
+    "weighted_avg": {
+      "precision": 0.774,
+      "recall": 0.7783,
+      "f1": 0.7736
+    },
+    "confusion_matrix": [
+      [
+        1211,
+        180
+      ],
+      [
+        299,
+        471
+      ]
+    ],
+    "n_test": 2161,
+    "normalization": "imagenet"
+  },
+  "resnet_lora_contrast": {
+    "test_accuracy": 0.781583,
+    "classes": {
+      "0": {
+        "precision": 0.8145,
+        "recall": 0.8555,
+        "f1": 0.8345,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7129,
+        "recall": 0.6481,
+        "f1": 0.6789,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.7637,
+      "recall": 0.7518,
+      "f1": 0.7567
+    },
+    "weighted_avg": {
+      "precision": 0.7783,
+      "recall": 0.7816,
+      "f1": 0.7791
+    },
+    "confusion_matrix": [
+      [
+        1190,
+        201
+      ],
+      [
+        271,
+        499
+      ]
+    ],
+    "n_test": 2161,
+    "normalization": "imagenet"
+  },
+  "resnet_lora_rotate": {
+    "test_accuracy": 0.78112,
+    "classes": {
+      "0": {
+        "precision": 0.8016,
+        "recall": 0.8771,
+        "f1": 0.8376,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7324,
+        "recall": 0.6078,
+        "f1": 0.6643,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.767,
+      "recall": 0.7425,
+      "f1": 0.751
+    },
+    "weighted_avg": {
+      "precision": 0.7769,
+      "recall": 0.7811,
+      "f1": 0.7759
+    },
+    "confusion_matrix": [
+      [
+        1220,
+        171
+      ],
+      [
+        302,
+        468
+      ]
+    ],
+    "n_test": 2161,
+    "normalization": "imagenet"
+  },
+  "vgg_lora_original": {
+    "test_accuracy": 0.807959,
+    "classes": {
+      "0": {
+        "precision": 0.8615,
+        "recall": 0.8361,
+        "f1": 0.8486,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7189,
+        "recall": 0.7571,
+        "f1": 0.7375,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.7902,
+      "recall": 0.7966,
+      "f1": 0.7931
+    },
+    "weighted_avg": {
+      "precision": 0.8107,
+      "recall": 0.808,
+      "f1": 0.809
+    },
+    "confusion_matrix": [
+      [
+        1163,
+        228
+      ],
+      [
+        187,
+        583
+      ]
+    ],
+    "n_test": 2161,
+    "normalization": "imagenet"
+  },
+  "vgg_lora_colorshift": {
+    "test_accuracy": 0.80981,
+    "classes": {
+      "0": {
+        "precision": 0.8598,
+        "recall": 0.8418,
+        "f1": 0.8507,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7247,
+        "recall": 0.7519,
+        "f1": 0.738,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.7923,
+      "recall": 0.7969,
+      "f1": 0.7944
+    },
+    "weighted_avg": {
+      "precision": 0.8117,
+      "recall": 0.8098,
+      "f1": 0.8105
+    },
+    "confusion_matrix": [
+      [
+        1171,
+        220
+      ],
+      [
+        191,
+        579
+      ]
+    ],
+    "n_test": 2161,
+    "normalization": "imagenet"
+  },
+  "vgg_lora_contrast": {
+    "test_accuracy": 0.811661,
+    "classes": {
+      "0": {
+        "precision": 0.8545,
+        "recall": 0.8526,
+        "f1": 0.8535,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7348,
+        "recall": 0.7377,
+        "f1": 0.7362,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.7947,
+      "recall": 0.7952,
+      "f1": 0.7949
+    },
+    "weighted_avg": {
+      "precision": 0.8118,
+      "recall": 0.8117,
+      "f1": 0.8117
+    },
+    "confusion_matrix": [
+      [
+        1186,
+        205
+      ],
+      [
+        202,
+        568
+      ]
+    ],
+    "n_test": 2161,
+    "normalization": "imagenet"
+  },
+  "vgg_lora_rotate": {
+    "test_accuracy": 0.807959,
+    "classes": {
+      "0": {
+        "precision": 0.8615,
+        "recall": 0.8361,
+        "f1": 0.8486,
+        "support": 1391
+      },
+      "1": {
+        "precision": 0.7189,
+        "recall": 0.7571,
+        "f1": 0.7375,
+        "support": 770
+      }
+    },
+    "macro_avg": {
+      "precision": 0.7902,
+      "recall": 0.7966,
+      "f1": 0.7931
+    },
+    "weighted_avg": {
+      "precision": 0.8107,
+      "recall": 0.808,
+      "f1": 0.809
+    },
+    "confusion_matrix": [
+      [
+        1163,
+        228
+      ],
+      [
+        187,
+        583
+      ]
+    ],
+    "n_test": 2161,
+    "normalization": "imagenet"
+  }
+}

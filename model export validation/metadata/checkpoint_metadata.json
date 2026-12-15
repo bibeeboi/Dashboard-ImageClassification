@@ -1,0 +1,266 @@
+{
+  "cnn_original": {
+    "model_name": "CNN",
+    "data_variant": "Original",
+    "best_epoch": 5,
+    "val_accuracy": 0.8309433962264151,
+    "test_accuracy": 0.8218417399352151,
+    "classes": null,
+    "image_size": null,
+    "lora_config": null
+  },
+  "cnn_colorshift": {
+    "model_name": "CNN",
+    "data_variant": "Color shift",
+    "best_epoch": 4,
+    "val_accuracy": 0.819622641509434,
+    "test_accuracy": 0.8199907450254512,
+    "classes": null,
+    "image_size": null,
+    "lora_config": null
+  },
+  "cnn_contrast": {
+    "model_name": "CNN",
+    "data_variant": "Contrast",
+    "best_epoch": 4,
+    "val_accuracy": 0.8188679245283019,
+    "test_accuracy": 0.8199907450254512,
+    "classes": null,
+    "image_size": null,
+    "lora_config": null
+  },
+  "cnn_rotate": {
+    "model_name": "CNN",
+    "data_variant": "Rotate",
+    "best_epoch": 4,
+    "val_accuracy": 0.8271698113207547,
+    "test_accuracy": 0.8264692272096251,
+    "classes": null,
+    "image_size": null,
+    "lora_config": null
+  },
+  "resnet_original": {
+    "model_name": "ResNet",
+    "data_variant": "Original",
+    "best_epoch": 2,
+    "val_accuracy": 0.8218867924528301,
+    "test_accuracy": 0.8223044886626562,
+    "classes": null,
+    "image_size": null,
+    "lora_config": null
+  },
+  "resnet_colorshift": {
+    "model_name": "ResNet",
+    "data_variant": "Color shift",
+    "best_epoch": 3,
+    "val_accuracy": 0.8415094339622642,
+    "test_accuracy": 0.8246182322998612,
+    "classes": null,
+    "image_size": null,
+    "lora_config": null
+  },
+  "resnet_contrast": {
+    "model_name": "ResNet",
+    "data_variant": "Contrast",
+    "best_epoch": 5,
+    "val_accuracy": 0.8264150943396227,
+    "test_accuracy": 0.8204534937528922,
+    "classes": null,
+    "image_size": null,
+    "lora_config": null
+  },
+  "resnet_rotate": {
+    "model_name": "ResNet",
+    "data_variant": "Rotate",
+    "best_epoch": 4,
+    "val_accuracy": 0.8173584905660377,
+    "test_accuracy": 0.8260064784821842,
+    "classes": null,
+    "image_size": null,
+    "lora_config": null
+  },
+  "vgg_original": {
+    "model_name": "VGG",
+    "data_variant": "Original",
+    "best_epoch": 4,
+    "val_accuracy": 0.8339622641509434,
+    "test_accuracy": 0.8273947246645071,
+    "classes": null,
+    "image_size": null,
+    "lora_config": null
+  },
+  "vgg_colorshift": {
+    "model_name": "VGG",
+    "data_variant": "Color shift",
+    "best_epoch": 5,
+    "val_accuracy": 0.8392452830188679,
+    "test_accuracy": 0.8334104581212401,
+    "classes": null,
+    "image_size": null,
+    "lora_config": null
+  },
+  "vgg_contrast": {
+    "model_name": "VGG",
+    "data_variant": "Contrast",
+    "best_epoch": 5,
+    "val_accuracy": 0.8324528301886792,
+    "test_accuracy": 0.8306339657565942,
+    "classes": null,
+    "image_size": null,
+    "lora_config": null
+  },
+  "vgg_rotate": {
+    "model_name": "VGG",
+    "data_variant": "Rotate",
+    "best_epoch": 4,
+    "val_accuracy": 0.84,
+    "test_accuracy": 0.8315594632114761,
+    "classes": null,
+    "image_size": null,
+    "lora_config": null
+  },
+  "resnet_lora_original": {
+    "model_name": "ResNet",
+    "data_variant": "original",
+    "best_epoch": 4,
+    "val_accuracy": 0.7713207547169811,
+    "test_accuracy": null,
+    "classes": [
+      "0",
+      "1"
+    ],
+    "image_size": 128,
+    "lora_config": {
+      "r": 8,
+      "alpha": 16,
+      "lora_dropout": 0.1,
+      "dropout": 0.4
+    }
+  },
+  "resnet_lora_colorshift": {
+    "model_name": "ResNet",
+    "data_variant": "colorshift",
+    "best_epoch": 4,
+    "val_accuracy": 0.7720754716981132,
+    "test_accuracy": null,
+    "classes": [
+      "0",
+      "1"
+    ],
+    "image_size": 128,
+    "lora_config": {
+      "r": 8,
+      "alpha": 16,
+      "lora_dropout": 0.1,
+      "dropout": 0.4
+    }
+  },
+  "resnet_lora_contrast": {
+    "model_name": "ResNet",
+    "data_variant": "contrast",
+    "best_epoch": 5,
+    "val_accuracy": 0.7735849056603774,
+    "test_accuracy": null,
+    "classes": [
+      "0",
+      "1"
+    ],
+    "image_size": 128,
+    "lora_config": {
+      "r": 8,
+      "alpha": 16,
+      "lora_dropout": 0.1,
+      "dropout": 0.4
+    }
+  },
+  "resnet_lora_rotate": {
+    "model_name": "ResNet",
+    "data_variant": "rotate",
+    "best_epoch": 5,
+    "val_accuracy": 0.7818867924528302,
+    "test_accuracy": null,
+    "classes": [
+      "0",
+      "1"
+    ],
+    "image_size": 128,
+    "lora_config": {
+      "r": 8,
+      "alpha": 16,
+      "lora_dropout": 0.1,
+      "dropout": 0.4
+    }
+  },
+  "vgg_lora_original": {
+    "model_name": "VGG",
+    "data_variant": "original",
+    "best_epoch": 5,
+    "val_accuracy": 0.8158490566037736,
+    "test_accuracy": null,
+    "classes": [
+      "0",
+      "1"
+    ],
+    "image_size": 128,
+    "lora_config": {
+      "r": 8,
+      "alpha": 16,
+      "lora_dropout": 0.1,
+      "dropout": 0.4
+    }
+  },
+  "vgg_lora_colorshift": {
+    "model_name": "VGG",
+    "data_variant": "colorshift",
+    "best_epoch": 4,
+    "val_accuracy": 0.8150943396226416,
+    "test_accuracy": null,
+    "classes": [
+      "0",
+      "1"
+    ],
+    "image_size": 128,
+    "lora_config": {
+      "r": 8,
+      "alpha": 16,
+      "lora_dropout": 0.1,
+      "dropout": 0.4
+    }
+  },
+  "vgg_lora_contrast": {
+    "model_name": "VGG",
+    "data_variant": "contrast",
+    "best_epoch": 4,
+    "val_accuracy": 0.8166037735849057,
+    "test_accuracy": null,
+    "classes": [
+      "0",
+      "1"
+    ],
+    "image_size": 128,
+    "lora_config": {
+      "r": 8,
+      "alpha": 16,
+      "lora_dropout": 0.1,
+      "dropout": 0.4
+    }
+  },
+  "vgg_lora_rotate": {
+    "model_name": "VGG",
+    "data_variant": "rotate",
+    "best_epoch": 3,
+    "val_accuracy": 0.819622641509434,
+    "test_accuracy": null,
+    "classes": [
+      "0",
+      "1"
+    ],
+    "image_size": 128,
+    "lora_config": {
+      "r": 8,
+      "alpha": 16,
+      "lora_dropout": 0.1,
+      "dropout": 0.4
+    }
+  }
+}

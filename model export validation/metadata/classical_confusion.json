@@ -1,0 +1,158 @@
+{
+  "svm_hist_original": {
+    "confusion_matrix": [
+      [
+        1331,
+        60
+      ],
+      [
+        497,
+        273
+      ]
+    ],
+    "test_accuracy": 0.7422489588153632
+  },
+  "svm_hist_colorshift": {
+    "confusion_matrix": [
+      [
+        1330,
+        61
+      ],
+      [
+        504,
+        266
+      ]
+    ],
+    "test_accuracy": 0.7385469689958353
+  },
+  "svm_hist_contrast": {
+    "confusion_matrix": [
+      [
+        1328,
+        63
+      ],
+      [
+        501,
+        269
+      ]
+    ],
+    "test_accuracy": 0.7390097177232763
+  },
+  "svm_hist_rotate": {
+    "confusion_matrix": [
+      [
+        1331,
+        60
+      ],
+      [
+        498,
+        272
+      ]
+    ],
+    "test_accuracy": 0.7417862100879222
+  },
+  "svm_hog_original": {
+    "confusion_matrix": [
+      [
+        1090,
+        301
+      ],
+      [
+        396,
+        374
+      ]
+    ],
+    "test_accuracy": 0.6774641369736233
+  },
+  "svm_hog_colorshift": {
+    "confusion_matrix": [
+      [
+        1089,
+        302
+      ],
+      [
+        398,
+        372
+      ]
+    ],
+    "test_accuracy": 0.6760758907913004
+  },
+  "svm_hog_contrast": {
+    "confusion_matrix": [
+      [
+        1100,
+        291
+      ],
+      [
+        409,
+        361
+      ]
+    ],
+    "test_accuracy": 0.6760758907913004
+  },
+  "svm_hog_rotate": {
+    "confusion_matrix": [
+      [
+        1109,
+        282
+      ],
+      [
+        422,
+        348
+      ]
+    ],
+    "test_accuracy": 0.6742248958815363
+  },
+  "svm_lbp_original": {
+    "confusion_matrix": [
+      [
+        1391,
+        0
+      ],
+      [
+        770,
+        0
+      ]
+    ],
+    "test_accuracy": 0.6436834798704304
+  },
+  "svm_lbp_colorshift": {
+    "confusion_matrix": [
+      [
+        1391,
+        0
+      ],
+      [
+        770,
+        0
+      ]
+    ],
+    "test_accuracy": 0.6436834798704304
+  },
+  "svm_lbp_contrast": {
+    "confusion_matrix": [
+      [
+        1391,
+        0
+      ],
+      [
+        770,
+        0
+      ]
+    ],
+    "test_accuracy": 0.6436834798704304
+  },
+  "svm_lbp_rotate": {
+    "confusion_matrix": [
+      [
+        1391,
+        0
+      ],
+      [
+        770,
+        0
+      ]
+    ],
+    "test_accuracy": 0.6436834798704304
+  }
+}

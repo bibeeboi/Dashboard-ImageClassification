@@ -1,0 +1,10 @@
+{
+  "total_models": 32,
+  "models_loaded": 32,
+  "models_failed_load": 0,
+  "predictions_success": 128,
+  "predictions_failed": 0,
+  "validation_status": "PASS",
+  "device": "cpu",
+  "note": "Confidence bukan probabilitas terkalibrasi."
+}
