@@ -198,7 +198,6 @@ const WarnBadge: React.FC<{ size?: number; color?: string }> = ({
   </svg>
 );
 
-/* Overlay statis: lingkaran konsentris berlapis + gradien radial */
 /* Overlay statis: lingkaran konsentris berlapis, berpusat di sudut kanan bawah */
 const BannerOverlay: React.FC<{ colors: [string, string] }> = ({ colors }) => {
   // Diameter tiap lapis (px), dari terluar ke terdalam
@@ -256,29 +255,106 @@ const BannerOverlay: React.FC<{ colors: [string, string] }> = ({ colors }) => {
   );
 };
 
-
 /* Ilustrasi kanan banner kesimpulan */
 const RobotIllustration: React.FC<{ variant: "uncertain" | "generated" }> = ({
   variant,
 }) => {
   const isUncertain = variant === "uncertain";
   return (
-    <svg width="130" height="120" viewBox="0 0 130 120" fill="none">
+    <svg
+      width={isUncertain ? 150 : 130}
+      height={isUncertain ? 130 : 120}
+      viewBox={isUncertain ? "0 0 150 130" : "0 0 130 120"}
+      fill="none"
+    >
       {isUncertain ? (
         <>
-          <text x="14" y="34" fontSize="26" fontWeight="800" fill="#7a70ff">
+          {/* 3 tanda tanya di atas kepala */}
+          <text
+            x="30"
+            y="34"
+            fontSize="22"
+            fontWeight="800"
+            fill="#7a70ff"
+            fillOpacity="0.65"
+            transform="rotate(-14 36 28)"
+          >
             ?
           </text>
-          <text x="104" y="26" fontSize="26" fontWeight="800" fill="#7a70ff">
+          <text x="66" y="24" fontSize="30" fontWeight="800" fill="#6d62ff">
             ?
           </text>
-          <rect x="30" y="30" width="70" height="58" rx="22" fill="#ede9ff" />
-          <rect x="38" y="40" width="54" height="36" rx="14" fill="#3b3a86" />
-          <rect x="50" y="55" width="10" height="3" rx="1.5" fill="#e5e7ff" />
-          <rect x="70" y="55" width="10" height="3" rx="1.5" fill="#e5e7ff" />
-          <circle cx="65" cy="22" r="3" fill="#7a70ff" />
-          <rect x="63.5" y="22" width="3" height="9" fill="#c9c3ff" />
-          <rect x="24" y="92" width="82" height="40" rx="20" fill="#c9c3ff" />
+          <text
+            x="104"
+            y="34"
+            fontSize="22"
+            fontWeight="800"
+            fill="#7a70ff"
+            fillOpacity="0.65"
+            transform="rotate(14 110 28)"
+          >
+            ?
+          </text>
+
+          {/* Antena */}
+          <rect x="73.5" y="36" width="3" height="9" rx="1.5" fill="#c9c3ff" />
+          <circle cx="75" cy="34" r="3.5" fill="#7a70ff" />
+
+          {/* Telinga */}
+          <rect x="31" y="62" width="9" height="18" rx="4.5" fill="#c9c3ff" />
+          <rect x="110" y="62" width="9" height="18" rx="4.5" fill="#c9c3ff" />
+
+          {/* Badan */}
+          <rect x="38" y="104" width="74" height="40" rx="20" fill="#c9c3ff" />
+
+          {/* Kepala */}
+          <rect x="40" y="44" width="70" height="56" rx="22" fill="#ede9ff" />
+          <rect x="47" y="52" width="56" height="36" rx="14" fill="#3b3a86" />
+
+          {/* Alis (miring, tanda berpikir) */}
+          <path
+            d="M57 58l13-3"
+            stroke="#e5e7ff"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M80 55l13 3"
+            stroke="#e5e7ff"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+
+          {/* Mata melirik ke atas-kanan */}
+          <circle cx="64" cy="68" r="6" fill="#e5e7ff" />
+          <circle cx="86" cy="68" r="6" fill="#e5e7ff" />
+          <circle cx="66" cy="66" r="2.8" fill="#3b3a86" />
+          <circle cx="88" cy="66" r="2.8" fill="#3b3a86" />
+
+          {/* Mulut miring */}
+          <path
+            d="M68 79q7-3 14 0"
+            stroke="#e5e7ff"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+
+          {/* Lengan + tangan menyentuh dagu */}
+          <path
+            d="M108 120Q124 106 100 98"
+            stroke="#c9c3ff"
+            strokeWidth="9"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <circle
+            cx="96"
+            cy="98"
+            r="6.5"
+            fill="#ede9ff"
+            stroke="#c9c3ff"
+            strokeWidth="2"
+          />
         </>
       ) : (
         <>
