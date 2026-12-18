@@ -212,9 +212,9 @@ const UploadCloudIcon = () => (
   </svg>
 );
 
-const CheckBadge = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" className="shrink-0">
-    <circle cx="12" cy="12" r="11" fill="#16a34a" />
+const CheckBadge: React.FC<{ size?: number }> = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className="shrink-0">
+    <circle cx="12" cy="12" r="11" fill="#22c55e" />
     <path
       d="M7 12.5l3.2 3.2L17 8.8"
       stroke="#fff"
@@ -226,21 +226,92 @@ const CheckBadge = () => (
   </svg>
 );
 
-const WarnBadge = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" className="shrink-0">
-    <path d="M12 2.5 23 21H1L12 2.5Z" fill="#ea580c" />
+const WarnBadge: React.FC<{ size?: number; color?: string }> = ({
+  size = 16,
+  color = "#ea580c",
+}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className="shrink-0">
+    <path d="M12 2.5 23 21H1L12 2.5Z" fill={color} />
     <path d="M12 9v5.5" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
     <circle cx="12" cy="17.6" r="1.4" fill="#fff" />
   </svg>
 );
 
-const SplitBadge = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" className="shrink-0">
-    <circle cx="12" cy="12" r="11" fill="#64748b" />
-    <path
-      d="M8 10h8M8 14h8"
+/* Ilustrasi kanan banner kesimpulan */
+const RobotIllustration: React.FC<{ variant: "uncertain" | "generated" }> = ({
+  variant,
+}) => {
+  const isUncertain = variant === "uncertain";
+  return (
+    <svg width="130" height="120" viewBox="0 0 130 120" fill="none">
+      {isUncertain ? (
+        <>
+          <text x="14" y="34" fontSize="26" fontWeight="800" fill="#7a70ff">
+            ?
+          </text>
+          <text x="104" y="26" fontSize="26" fontWeight="800" fill="#7a70ff">
+            ?
+          </text>
+          <rect x="30" y="30" width="70" height="58" rx="22" fill="#ede9ff" />
+          <rect x="38" y="40" width="54" height="36" rx="14" fill="#3b3a86" />
+          <rect x="50" y="55" width="10" height="3" rx="1.5" fill="#e5e7ff" />
+          <rect x="70" y="55" width="10" height="3" rx="1.5" fill="#e5e7ff" />
+          <circle cx="65" cy="22" r="3" fill="#7a70ff" />
+          <rect x="63.5" y="22" width="3" height="9" fill="#c9c3ff" />
+          <rect x="24" y="92" width="82" height="40" rx="20" fill="#c9c3ff" />
+        </>
+      ) : (
+        <>
+          <path
+            d="M108 14l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4-6.4-2.6 6.4-2.6z"
+            fill="#f59e0b"
+          />
+          <rect x="62" y="22" width="4" height="12" rx="2" fill="#fdba74" />
+          <rect x="32" y="32" width="64" height="52" rx="18" fill="#fb923c" />
+          <circle cx="53" cy="56" r="6" fill="#fff" />
+          <circle cx="75" cy="56" r="6" fill="#fff" />
+          <rect x="22" y="48" width="8" height="18" rx="4" fill="#fdba74" />
+          <rect x="98" y="48" width="8" height="18" rx="4" fill="#fdba74" />
+          <rect x="28" y="92" width="72" height="40" rx="20" fill="#fdba74" />
+        </>
+      )}
+    </svg>
+  );
+};
+
+const RealImageIllustration = () => (
+  <svg width="120" height="100" viewBox="0 0 120 100" fill="none">
+    <rect
+      x="14"
+      y="18"
+      width="80"
+      height="62"
+      rx="14"
+      fill="#fff"
+      opacity="0.9"
+    />
+    <rect x="20" y="24" width="68" height="50" rx="10" fill="#86efac" />
+    <circle cx="72" cy="38" r="5" fill="#16a34a" />
+    <path d="M24 70l20-24 14 16 10-10 16 18z" fill="#4ade80" />
+    <circle
+      cx="92"
+      cy="74"
+      r="14"
+      fill="#22c55e"
       stroke="#fff"
-      strokeWidth="2.2"
+      strokeWidth="3"
+    />
+    <path
+      d="M85.5 74.5l4.5 4.5 8-9"
+      stroke="#fff"
+      strokeWidth="3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M96 12l4-6M104 20l7-3M88 8l1-6"
+      stroke="#22c55e"
+      strokeWidth="2.5"
       strokeLinecap="round"
     />
   </svg>
@@ -499,12 +570,52 @@ const LiveCheckSection: React.FC = () => {
   const isTie = generatedCount === realCount;
   const consensusIsGenerated = generatedCount > realCount;
 
-  // Kesimpulan simpel untuk orang awam: Real / AI-generated / Not sure
-  const conclusionHeadline = isTie
-    ? "This photo could be AI or real"
+  // Rata-rata confidence dari model berprobabilitas (untuk pill "Confidence is low")
+  const probabilisticResults = successResults.filter(
+    (r) => classifyResult(r).isProbabilistic,
+  );
+  const avgConfidencePct =
+    probabilisticResults.length > 0
+      ? Math.round(
+          (probabilisticResults.reduce(
+            (sum, r) => sum + (r.confidence as number),
+            0,
+          ) /
+            probabilisticResults.length) *
+            1000,
+        ) / 10
+      : null;
+
+  // Tema banner kesimpulan: Uncertain / AI-generated / Not AI-generated
+  const conclusionTheme = isTie
+    ? {
+        headline: "This photo is Uncertain",
+        subtitle:
+          "Our system is not confident whether this image was created using AI tools or not.",
+        wrap: "border-[#fcd98a] bg-gradient-to-r from-[#fff7e6] via-[#fff3dc] to-[#f1eaff]",
+        divider: "bg-[#f59e0b]",
+        title: "text-[#1f2540]",
+        subtitleColor: "text-[#6b7184]",
+      }
     : consensusIsGenerated
-      ? "This photo is AI-generated"
-      : "This photo is real";
+      ? {
+          headline: "This photo is AI-generated",
+          subtitle:
+            "Our system detected signs that this image was created using AI tools.",
+          wrap: "border-[#fcd9a8] bg-gradient-to-r from-[#fff3e2] to-[#ffedd5]",
+          divider: "bg-[#ea580c]",
+          title: "text-[#7c2d12]",
+          subtitleColor: "text-[#6b7184]",
+        }
+      : {
+          headline: "This photo is Not AI-generated",
+          subtitle:
+            "Our system detected no signs that this image was created using AI tools.",
+          wrap: "border-[#86efac] bg-gradient-to-r from-[#dcfce7] to-[#bbf7d0]/60",
+          divider: "bg-[#16a34a]",
+          title: "text-[#166534]",
+          subtitleColor: "text-[#4a5a50]",
+        };
 
   const step1Done = Boolean(selectedFile);
   const step2Done = selectedIds.length > 0;
@@ -832,38 +943,61 @@ const LiveCheckSection: React.FC = () => {
                 )}
               </div>
 
-              {/* Conclusion — di atas, simpel: Real / AI-generated / Not sure */}
+              {/* Conclusion — Uncertain / AI-generated / Not AI-generated */}
               {!isPredicting && successResults.length > 0 && (
                 <div
-                  className={`mb-5 flex items-center gap-4 rounded-2xl border px-5 py-4 ${
-                    isTie
-                      ? "border-[#cbd5e1] bg-[#f1f5f9]"
-                      : consensusIsGenerated
-                        ? "border-[#fed7aa] bg-[#fff7ed]"
-                        : "border-[#bbf7d0] bg-[#f0fdf4]"
-                  }`}
+                  className={`relative mb-5 overflow-hidden rounded-2xl border px-5 py-5 sm:px-6 ${conclusionTheme.wrap}`}
                 >
-                  <div className="shrink-0 scale-125">
-                    {isTie ? (
-                      <SplitBadge />
-                    ) : consensusIsGenerated ? (
-                      <WarnBadge />
-                    ) : (
-                      <CheckBadge />
-                    )}
+                  <div className="relative z-10 flex items-center gap-4 sm:gap-5 sm:pr-36">
+                    <div className="shrink-0">
+                      {isTie ? (
+                        <WarnBadge size={56} color="#f59e0b" />
+                      ) : consensusIsGenerated ? (
+                        <WarnBadge size={56} color="#fb923c" />
+                      ) : (
+                        <CheckBadge size={56} />
+                      )}
+                    </div>
+
+                    <div
+                      className={`h-14 w-[2px] shrink-0 rounded-full ${conclusionTheme.divider}`}
+                    />
+
+                    <div className="min-w-0">
+                      <h4
+                        className={`text-[22px] font-extrabold leading-tight tracking-[-0.4px] sm:text-[26px] ${conclusionTheme.title}`}
+                      >
+                        {conclusionTheme.headline}
+                      </h4>
+                      <p
+                        className={`mt-1 max-w-[420px] text-[13.5px] leading-[1.5] ${conclusionTheme.subtitleColor}`}
+                      >
+                        {conclusionTheme.subtitle}
+                      </p>
+
+                      {isTie && avgConfidencePct !== null && (
+                        <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#fde8c4] px-3.5 py-1.5 text-[13px] font-medium text-[#3b3f55]">
+                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#f97316] text-[11px] font-bold text-white">
+                            i
+                          </span>
+                          Confidence is low:{" "}
+                          <span className="font-bold text-[#ea580c]">
+                            {avgConfidencePct.toFixed(1)}%
+                          </span>
+                        </span>
+                      )}
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <h4
-                      className={`text-[26px] font-extrabold leading-none tracking-[-0.5px] ${
-                        isTie
-                          ? "text-[#334155]"
-                          : consensusIsGenerated
-                            ? "text-[#9a3412]"
-                            : "text-[#166534]"
-                      }`}
-                    >
-                      {conclusionHeadline}
-                    </h4>
+
+                  {/* Ilustrasi kanan (disembunyikan di mobile) */}
+                  <div className="pointer-events-none absolute bottom-0 right-4 hidden items-end sm:flex">
+                    {isTie ? (
+                      <RobotIllustration variant="uncertain" />
+                    ) : consensusIsGenerated ? (
+                      <RobotIllustration variant="generated" />
+                    ) : (
+                      <RealImageIllustration />
+                    )}
                   </div>
                 </div>
               )}
