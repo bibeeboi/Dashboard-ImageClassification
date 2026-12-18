@@ -180,10 +180,15 @@ class PredictionService:
 
         # Load model.
         model = self.loader.load(experiment_id)
+        model.eval()
 
         # Preprocess image bytes.
         pil_img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
         tensor = transform(pil_img).unsqueeze(0)  # Add batch dimension.
+        
+        # Pindahkan tensor ke device yang sama dengan model (CUDA atau CPU)
+        device = next(model.parameters()).device
+        tensor = tensor.to(device)
 
         # Inference.
         with torch.no_grad():
