@@ -1016,7 +1016,7 @@ const LiveCheckSection: React.FC = () => {
                         {conclusionTheme.subtitle}
                       </p>
 
-                      {isTie && avgConfidencePct !== null && (
+                      {/* {isTie && avgConfidencePct !== null && (
                         <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#fde8c4] px-3.5 py-1.5 text-[13px] font-medium text-[#3b3f55]">
                           <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#f97316] text-[11px] font-bold text-white">
                             i
@@ -1026,7 +1026,7 @@ const LiveCheckSection: React.FC = () => {
                             {avgConfidencePct.toFixed(1)}%
                           </span>
                         </span>
-                      )}
+                      )} */}
                     </div>
                   </div>
 
