@@ -140,45 +140,6 @@ const prettifyModelName = (name: string) =>
  * ICONS
  * ===================================================================== */
 
-const LogoIcon: React.FC<{ size?: number; sparkle?: boolean }> = ({
-  size = 30,
-  sparkle,
-}) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 32 32"
-    fill="none"
-    className="shrink-0"
-  >
-    <path
-      d="M4 11V8a4 4 0 0 1 4-4h3M21 4h3a4 4 0 0 1 4 4v3M28 21v3a4 4 0 0 1-4 4h-3M11 28H8a4 4 0 0 1-4-4v-3"
-      stroke="url(#g1)"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-    />
-    <path
-      d="M7.5 16c2.2-3.6 5-5.2 8.5-5.2s6.3 1.6 8.5 5.2c-2.2 3.6-5 5.2-8.5 5.2S9.7 19.6 7.5 16Z"
-      stroke="#5b50f0"
-      strokeWidth="2"
-      strokeLinejoin="round"
-    />
-    <circle cx="16" cy="16" r="2.8" fill="#5b50f0" />
-    {sparkle && (
-      <path
-        d="M27 1.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"
-        fill="#7a70ff"
-      />
-    )}
-    <defs>
-      <linearGradient id="g1" x1="4" y1="4" x2="28" y2="28">
-        <stop stopColor="#6d62ff" />
-        <stop offset="1" stopColor="#c07ae8" />
-      </linearGradient>
-    </defs>
-  </svg>
-);
-
 const UploadIcon = () => (
   <svg
     width="20"
@@ -236,6 +197,65 @@ const WarnBadge: React.FC<{ size?: number; color?: string }> = ({
     <circle cx="12" cy="17.6" r="1.4" fill="#fff" />
   </svg>
 );
+
+/* Overlay statis: lingkaran konsentris berlapis + gradien radial */
+/* Overlay statis: lingkaran konsentris berlapis, berpusat di sudut kanan bawah */
+const BannerOverlay: React.FC<{ colors: [string, string] }> = ({ colors }) => {
+  // Diameter tiap lapis (px), dari terluar ke terdalam
+  const rings = [320, 260, 200, 140, 80];
+
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+    >
+      {/* Glow dasar, titik pusat di sudut kanan bawah */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background: `radial-gradient(260px 200px at 100% 100%, ${colors[0]}66, transparent 70%)`,
+        }}
+      />
+
+      {/* Lingkaran konsentris: pusat = sudut kanan bawah */}
+      {rings.map((size, i) => (
+        <div
+          key={size}
+          className="absolute rounded-full"
+          style={{
+            width: size,
+            height: size,
+            right: -size / 2,
+            bottom: -size / 2,
+            background: `radial-gradient(circle at 50% 50%, ${colors[i % 2 === 0 ? 0 : 1]}${
+              ["22", "2e", "3d", "4d", "66"][i]
+            }, ${colors[0]}0d 100%)`,
+            border: "1.2px solid rgba(255,255,255,0.55)",
+          }}
+        />
+      ))}
+
+      {/* Inti putih lembut di pusat */}
+      <div
+        className="absolute rounded-full bg-white/40"
+        style={{ width: 36, height: 36, right: -18, bottom: -18 }}
+      />
+
+      {/* Titik aksen kecil */}
+      <span className="absolute bottom-[34px] right-[120px] h-[5px] w-[5px] rounded-full bg-white/80" />
+      <span
+        className="absolute right-[64px] top-[22px] h-[4px] w-[4px] rounded-full"
+        style={{ backgroundColor: colors[1], opacity: 0.8 }}
+      />
+
+      {/* Kilau diagonal tipis */}
+      <div className="absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.55)_0%,rgba(255,255,255,0)_38%)]" />
+      {/* Highlight garis atas */}
+      <div className="absolute inset-x-0 top-0 h-px bg-white/70" />
+    </div>
+  );
+};
+
 
 /* Ilustrasi kanan banner kesimpulan */
 const RobotIllustration: React.FC<{ variant: "uncertain" | "generated" }> = ({
@@ -596,6 +616,7 @@ const LiveCheckSection: React.FC = () => {
         divider: "bg-[#f59e0b]",
         title: "text-[#1f2540]",
         subtitleColor: "text-[#6b7184]",
+        overlay: ["#c4b5fd", "#fbbf24"] as [string, string],
       }
     : consensusIsGenerated
       ? {
@@ -606,6 +627,7 @@ const LiveCheckSection: React.FC = () => {
           divider: "bg-[#ea580c]",
           title: "text-[#7c2d12]",
           subtitleColor: "text-[#6b7184]",
+          overlay: ["#fdba74", "#fbbf24"] as [string, string],
         }
       : {
           headline: "This photo is Not AI-generated",
@@ -615,6 +637,7 @@ const LiveCheckSection: React.FC = () => {
           divider: "bg-[#16a34a]",
           title: "text-[#166534]",
           subtitleColor: "text-[#4a5a50]",
+          overlay: ["#4ade80", "#bef264"] as [string, string],
         };
 
   const step1Done = Boolean(selectedFile);
@@ -946,8 +969,10 @@ const LiveCheckSection: React.FC = () => {
               {/* Conclusion — Uncertain / AI-generated / Not AI-generated */}
               {!isPredicting && successResults.length > 0 && (
                 <div
-                  className={`relative mb-5 overflow-hidden rounded-2xl border px-5 py-5 sm:px-6 ${conclusionTheme.wrap}`}
+                  className={`relative isolate mb-5 overflow-hidden rounded-2xl border px-5 py-5 sm:px-6 ${conclusionTheme.wrap}`}
                 >
+                  <BannerOverlay colors={conclusionTheme.overlay} />
+
                   <div className="relative z-10 flex items-center gap-4 sm:gap-5 sm:pr-36">
                     <div className="shrink-0">
                       {isTie ? (
@@ -990,7 +1015,7 @@ const LiveCheckSection: React.FC = () => {
                   </div>
 
                   {/* Ilustrasi kanan (disembunyikan di mobile) */}
-                  <div className="pointer-events-none absolute bottom-0 right-4 hidden items-end sm:flex">
+                  <div className="pointer-events-none absolute bottom-0 right-4 z-10 hidden items-end sm:flex">
                     {isTie ? (
                       <RobotIllustration variant="uncertain" />
                     ) : consensusIsGenerated ? (
