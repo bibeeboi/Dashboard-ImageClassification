@@ -510,11 +510,11 @@ const LiveCheckSection: React.FC = () => {
         </div>
 
         {/* Main Workspace Shell */}
-        <div className="overflow-hidden rounded-[24px] border border-white/80 bg-white/95 shadow-[0_28px_70px_-16px_rgba(40,45,95,0.14),0_4px_16px_rgba(40,45,95,0.04)] ring-1 ring-[#151a2d]/[0.05] backdrop-blur-sm">
+        <div className="flex flex-col gap-5">
           {/* TOP ROW: Step 1 (Left) & Step 2 (Right) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             {/* STEP 1: Upload Image */}
-            <div className="flex flex-col p-6 sm:p-7">
+            <div className="flex flex-col rounded-[20px] border border-white/80 bg-white p-6 shadow-[0_12px_32px_-12px_rgba(40,45,95,0.14),0_2px_8px_rgba(40,45,95,0.04)] ring-1 ring-[#151a2d]/[0.06] sm:p-7">
               <div className="mb-4 flex items-center gap-3">
                 <span
                   className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-[12px] font-bold transition-colors ${
@@ -609,7 +609,7 @@ const LiveCheckSection: React.FC = () => {
 
             {/* STEP 2: Select Models & Analyze (locked until Step 1 done) */}
             <div
-              className={`flex flex-col border-t border-[#eceef5] p-6 transition-opacity sm:p-7 lg:border-l lg:border-t-0 ${
+              className={`flex flex-col rounded-[20px] border border-white/80 p-6 shadow-[0_12px_32px_-12px_rgba(40,45,95,0.14),0_2px_8px_rgba(40,45,95,0.04)] ring-1 ring-[#151a2d]/[0.06] transition-all sm:p-7 ${
                 isStep2Locked ? "bg-[#fafbfe]" : "bg-white"
               }`}
             >
@@ -787,7 +787,7 @@ const LiveCheckSection: React.FC = () => {
           {showResultsSection && (
             <div
               ref={resultsRef}
-              className="border-t border-[#eceef5] bg-[#f8f9fd] p-6 sm:p-7"
+              className="rounded-[20px] border border-white/80 bg-[#f8f9fd] p-6 shadow-[0_12px_32px_-12px_rgba(40,45,95,0.14),0_2px_8px_rgba(40,45,95,0.04)] ring-1 ring-[#151a2d]/[0.06] sm:p-7"
             >
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
@@ -807,7 +807,7 @@ const LiveCheckSection: React.FC = () => {
                     <p className="text-[12px] text-[#73798c]">
                       {isPredicting
                         ? `Analyzing with ${skeletonCount} model${skeletonCount > 1 ? "s" : ""}...`
-                        : ``}
+                        : `Showing output from ${sortedResults.length} model${sortedResults.length > 1 ? "s" : ""} • Sorted by highest confidence`}
                     </p>
                   </div>
                 </div>
