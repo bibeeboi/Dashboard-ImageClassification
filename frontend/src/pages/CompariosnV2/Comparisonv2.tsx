@@ -264,12 +264,12 @@ const HeroSection: React.FC<HeroSectionProps> = ({ onStart }) => {
         />
         {/* Hero Header — tetap di tengah vertikal (100vh) */}
         <div className="flex min-h-screen flex-col items-center justify-center py-12 text-center max-[1100px]:min-h-[80vh]">
-          <div className="inline-flex items-center gap-3 text-[26px] font-semibold tracking-[-0.4px] text-[#151a2d]">
+          {/* <div className="inline-flex items-center gap-3 text-[26px] font-semibold tracking-[-0.4px] text-[#151a2d]">
             <LogoIcon size={44} sparkle />
             RealCheck AI
-          </div>
+          </div> */}
 
-          <h1 className="mt-7 text-[88px] font-extrabold leading-[1.02] tracking-[-3.2px] text-[#151a2d] max-[1280px]:text-[74px] max-[1100px]:text-[48px] max-[1100px]:tracking-[-1.6px]">
+          <h1 className="text-[88px] font-extrabold leading-[1.02] tracking-[-3.2px] text-[#151a2d] max-[1280px]:text-[74px] max-[1100px]:text-[48px] max-[1100px]:tracking-[-1.6px]">
             Is it <span className="text-[#15803d]">real</span>, or
             <br />
             <span className="bg-gradient-to-r from-[#c2410c] via-[#d97706] to-[#5b50f0] bg-clip-text text-transparent">
