@@ -258,6 +258,10 @@ const HeroSection: React.FC<HeroSectionProps> = ({ onStart }) => {
   return (
     <section className="relative w-full overflow-x-hidden bg-[radial-gradient(650px_420px_at_10%_32%,rgba(16,185,129,0.08),transparent_65%),radial-gradient(650px_420px_at_90%_34%,rgba(249,115,22,0.09),transparent_65%),radial-gradient(900px_500px_at_50%_0%,rgba(236,232,252,0.85),transparent_60%),linear-gradient(180deg,#f7f6fc_0%,#f2f2fa_50%,#e9effa_100%)] px-4 pb-24 font-['Inter',system-ui,-apple-system,'Segoe_UI',Roboto,sans-serif] text-[#151a2d] max-[1100px]:pb-16">
       <div className="relative mx-auto w-full max-w-[1040px]">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-[-10%] top-0 h-screen bg-[linear-gradient(to_right,rgba(21,26,45,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(21,26,45,0.045)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_72%)]"
+        />
         {/* Hero Header — tetap di tengah vertikal (100vh) */}
         <div className="flex min-h-screen flex-col items-center justify-center py-12 text-center max-[1100px]:min-h-[80vh]">
           <div className="inline-flex items-center gap-3 text-[26px] font-semibold tracking-[-0.4px] text-[#151a2d]">
@@ -281,7 +285,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ onStart }) => {
           <button
             type="button"
             onClick={onStart}
-            className="mt-8 inline-flex h-[52px] cursor-pointer items-center gap-2.5 rounded-[10px] border-none bg-[#5b50f0] px-8 text-[17px] font-semibold text-white shadow-[0_10px_24px_rgba(91,80,240,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#4f44e6] hover:shadow-[0_14px_28px_rgba(91,80,240,0.42)] active:translate-y-0"
+            className="mt-8 inline-flex h-[52px] cursor-pointer items-center gap-2.5 rounded-[10px] border-none bg-[#5b50f0] px-8 text-[17px] font-semibold text-white shadow-[0_10px_24px_rgba(91,80,240,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#4f44e6] hover:shadow-[0_14px_28px_rgba(91,80,240,0.42)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5b50f0]/30 active:translate-y-0"
           >
             <UploadIcon />
             Let&apos;s try
@@ -419,7 +423,6 @@ const LiveCheckSection: React.FC = () => {
   };
 
   const isPredicting = predictSingle.isPending || predictCompare.isPending;
-
   // Klasifikasi jenis output per hasil prediksi
   const classifyResult = (r: PredictionResponse) => {
     if (r.status !== "success") {
