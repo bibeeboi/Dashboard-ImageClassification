@@ -5,7 +5,7 @@ import {
   usePredictCompare,
 } from "../../hooks/usePredictions";
 import type { PredictionResponse } from "../../types/api";
-import { SearchIcon, Crown } from "lucide-react";
+import { SearchIcon, Crown, Book } from "lucide-react";
 
 const dashboardImg = "/dashboard.jpeg";
 
@@ -811,14 +811,8 @@ const LiveCheckSection: React.FC = () => {
             >
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
-                  <span
-                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-[12px] font-bold transition-colors ${
-                      step3Done
-                        ? "bg-[#16a34a] text-white"
-                        : "bg-[#5b50f0] text-white"
-                    }`}
-                  >
-                    {step3Done ? "✓" : "3"}
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#5b50f0] text-white">
+                    <Book className="h-3.5 w-3.5" />
                   </span>
                   <div>
                     <h3 className="text-[15px] font-bold text-[#151a2d]">
