@@ -198,7 +198,6 @@ const WarnBadge: React.FC<{ size?: number; color?: string }> = ({
   </svg>
 );
 
-/* Overlay statis: lingkaran konsentris berlapis + gradien radial */
 /* Overlay statis: lingkaran konsentris berlapis, berpusat di sudut kanan bawah */
 const BannerOverlay: React.FC<{ colors: [string, string] }> = ({ colors }) => {
   // Diameter tiap lapis (px), dari terluar ke terdalam
@@ -255,7 +254,6 @@ const BannerOverlay: React.FC<{ colors: [string, string] }> = ({ colors }) => {
     </div>
   );
 };
-
 
 /* Ilustrasi kanan banner kesimpulan */
 const RobotIllustration: React.FC<{ variant: "uncertain" | "generated" }> = ({
@@ -472,15 +470,16 @@ const LiveCheckSection: React.FC = () => {
     });
   };
 
-  const toggleAll = () => {
+  // Pilih semua model
+  const selectAllModels = () => {
     if (!selectedFile) return;
+    setDeselected(new Set());
+  };
 
-    if (selectedIds.length === models.length) {
-      setDeselected(new Set(models.map((m) => m.experiment_id)));
-      clearFile();
-    } else {
-      setDeselected(new Set());
-    }
+  // Kosongkan pilihan model (gambar yang sudah diupload tetap ada)
+  const clearAllModels = () => {
+    if (!selectedFile) return;
+    setDeselected(new Set(models.map((m) => m.experiment_id)));
   };
 
   const handlePredict = async () => {
@@ -646,6 +645,8 @@ const LiveCheckSection: React.FC = () => {
   const showResultsSection = isPredicting || step3Done;
   const isStep2Locked = !step1Done;
   const skeletonCount = Math.max(selectedIds.length, 1);
+  const allSelected = models.length > 0 && selectedIds.length === models.length;
+  const noneSelected = selectedIds.length === 0;
 
   return (
     <section
@@ -735,13 +736,15 @@ const LiveCheckSection: React.FC = () => {
                       alt="Selected preview"
                       className="h-[210px] w-full object-contain"
                     />
-                    <button
-                      type="button"
-                      onClick={() => fileInputRef.current?.click()}
-                      className="absolute right-2.5 top-2.5 cursor-pointer rounded-lg border-none bg-[#5b50f0] px-3 py-1.5 text-[12px] font-semibold text-white shadow-sm transition-colors hover:bg-[#4e43e5]"
-                    >
-                      Change
-                    </button>
+                    <div className="absolute right-2.5 top-2.5 flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        className="cursor-pointer rounded-lg border-none bg-[#5b50f0] px-3 py-1.5 text-[12px] font-semibold text-white shadow-sm transition-colors hover:bg-[#4e43e5]"
+                      >
+                        Change
+                      </button>
+                    </div>
                   </div>
                   <div className="mt-2.5 flex items-center justify-between px-1 text-[12px]">
                     <span className="truncate font-semibold text-[#151a2d]">
@@ -794,20 +797,33 @@ const LiveCheckSection: React.FC = () => {
                   </div>
                 </div>
                 {models.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={toggleAll}
-                    disabled={isStep2Locked}
-                    className={`border-none bg-transparent text-[12px] font-semibold transition-colors ${
-                      isStep2Locked
-                        ? "cursor-not-allowed text-[#a2a8b9]"
-                        : "cursor-pointer text-[#5b50f0] hover:text-[#4338ca]"
-                    }`}
-                  >
-                    {selectedIds.length === models.length
-                      ? "Clear all"
-                      : "Select all"}
-                  </button>
+                  <div className="flex shrink-0 items-center gap-1 text-[12px] font-semibold">
+                    <button
+                      type="button"
+                      onClick={selectAllModels}
+                      disabled={isStep2Locked || allSelected}
+                      className={`rounded-md border-none bg-transparent px-1.5 py-1 transition-colors ${
+                        isStep2Locked || allSelected
+                          ? "cursor-not-allowed text-[#a2a8b9]"
+                          : "cursor-pointer text-[#5b50f0] hover:bg-[#f2f0ff] hover:text-[#4338ca]"
+                      }`}
+                    >
+                      Select all
+                    </button>
+                    <span className="text-[#d3d7e3]">|</span>
+                    <button
+                      type="button"
+                      onClick={clearAllModels}
+                      disabled={isStep2Locked || noneSelected}
+                      className={`rounded-md border-none bg-transparent px-1.5 py-1 transition-colors ${
+                        isStep2Locked || noneSelected
+                          ? "cursor-not-allowed text-[#a2a8b9]"
+                          : "cursor-pointer text-[#b91c1c] hover:bg-[#fef2f2] hover:text-[#991b1b]"
+                      }`}
+                    >
+                      Clear
+                    </button>
+                  </div>
                 )}
               </div>
 
@@ -995,7 +1011,7 @@ const LiveCheckSection: React.FC = () => {
                         {conclusionTheme.headline}
                       </h4>
                       <p
-                        className={`mt-1 max-w-[420px] text-[13.5px] leading-[1.5] ${conclusionTheme.subtitleColor}`}
+                        className={`mt-1 max-w-[560px] text-[13.5px] leading-[1.5] ${conclusionTheme.subtitleColor}`}
                       >
                         {conclusionTheme.subtitle}
                       </p>
