@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useBestExperiments } from "../../hooks/useExperiments";
 import {
   usePredictSingle,
@@ -264,11 +264,6 @@ const HeroSection: React.FC<HeroSectionProps> = ({ onStart }) => {
         />
         {/* Hero Header — tetap di tengah vertikal (100vh) */}
         <div className="flex min-h-screen flex-col items-center justify-center py-12 text-center max-[1100px]:min-h-[80vh]">
-          {/* <div className="inline-flex items-center gap-3 text-[26px] font-semibold tracking-[-0.4px] text-[#151a2d]">
-            <LogoIcon size={44} sparkle />
-            RealCheck AI
-          </div> */}
-
           <h1 className="text-[88px] font-extrabold leading-[1.02] tracking-[-3.2px] text-[#151a2d] max-[1280px]:text-[74px] max-[1100px]:text-[48px] max-[1100px]:tracking-[-1.6px]">
             Is it <span className="text-[#15803d]">real</span>, or
             <br />
@@ -293,7 +288,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ onStart }) => {
         </div>
 
         {/* Dashboard Preview — ditarik lebih ke atas */}
-        <div className="relative z-10 mx-auto -mt-48 w-full max-w-[1000px] overflow-hidden rounded-2xl border border-[#dcdfe8]/90 bg-white ring-1 ring-black/[0.03] shadow-[0_24px_60px_rgba(60,60,110,0.14),0_4px_14px_rgba(60,60,110,0.06)] max-[1100px]:-mt-10">
+        <div className="relative z-10 mx-auto -mt-48 w-full max-w-[1000px] overflow-hidden rounded-2xl border border-[#dcdfe8]/90 bg-white ring-1 ring-black/[0.03] shadow-[0_24px_60px_rgba(60,60,110,0.14),0_4px_14px_rgba(60,60,110,0.06)] max-[1100px]:-mt-10 max-[768px]:hidden">
           <img
             src={dashboardImg}
             alt="RealCheck AI dashboard preview comparing real photo and AI-generated image"
@@ -321,6 +316,7 @@ const LiveCheckSection: React.FC = () => {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
   const predictSingle = usePredictSingle();
   const predictCompare = usePredictCompare();
 
@@ -423,6 +419,18 @@ const LiveCheckSection: React.FC = () => {
   };
 
   const isPredicting = predictSingle.isPending || predictCompare.isPending;
+
+  // Auto-scroll sedikit ke bawah saat analisis dimulai, agar section hasil
+  // (skeleton -> hasil) langsung terlihat tanpa scroll manual.
+  useEffect(() => {
+    if (isPredicting) {
+      resultsRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+      });
+    }
+  }, [isPredicting]);
+
   // Klasifikasi jenis output per hasil prediksi
   const classifyResult = (r: PredictionResponse) => {
     if (r.status !== "success") {
@@ -437,7 +445,6 @@ const LiveCheckSection: React.FC = () => {
     const isHardBinaryValue =
       !hasConfidence || r.confidence === 0 || r.confidence === 1;
 
-    // Jika model klasik/SVM tanpa probabilitas atau mengirim tegas 0 / 1
     if (isClassical && isHardBinaryValue) {
       return { isProbabilistic: false, isBinaryOutput: true, isNA: false };
     }
@@ -482,6 +489,7 @@ const LiveCheckSection: React.FC = () => {
   const step1Done = Boolean(selectedFile);
   const step2Done = selectedIds.length > 0;
   const step3Done = sortedResults.length > 0;
+  const showResultsSection = isPredicting || step3Done;
   const isStep2Locked = !step1Done;
   const skeletonCount = Math.max(selectedIds.length, 1);
 
@@ -497,8 +505,7 @@ const LiveCheckSection: React.FC = () => {
             Test your own image
           </h2>
           <p className="mx-auto mt-3 max-w-[460px] text-[15.5px] leading-[1.6] text-[#555b70]">
-            Follow the three steps below to compare models and inspect
-            authenticity scores.
+            Upload an image and select models to compare authenticity scores.
           </p>
         </div>
 
@@ -776,228 +783,216 @@ const LiveCheckSection: React.FC = () => {
             </div>
           </div>
 
-          {/* BOTTOM ROW: Step 3 (Full Width Results) */}
-          <div className="border-t border-[#eceef5] bg-[#f8f9fd] p-6 sm:p-7">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-3">
-                <span
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-[12px] font-bold transition-colors ${
-                    step3Done
-                      ? "bg-[#16a34a] text-white"
-                      : isPredicting
-                        ? "bg-[#5b50f0] text-white"
-                        : "bg-[#e5e8f2] text-[#6b7184]"
-                  }`}
-                >
-                  {step3Done ? "✓" : "3"}
-                </span>
-                <div>
-                  <h3 className="text-[15px] font-bold text-[#151a2d]">
-                    Prediction Results
-                  </h3>
-                  <p className="text-[12px] text-[#73798c]">
-                    {isPredicting
-                      ? `Analyzing with ${skeletonCount} model${skeletonCount > 1 ? "s" : ""}...`
-                      : step3Done
-                        ? `Showing output from ${sortedResults.length} model${sortedResults.length > 1 ? "s" : ""} • Sorted by highest confidence`
-                        : "Run analysis to view Real vs Generated breakdown"}
-                  </p>
-                </div>
-              </div>
-
-              {/* Compact Consensus Pill */}
-              {!isPredicting && successResults.length > 0 && (
-                <div
-                  className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-bold ring-1 ${
-                    isTie
-                      ? "bg-[#f1f5f9] text-[#475569] ring-[#cbd5e1]"
-                      : consensusIsGenerated
-                        ? "bg-[#fff7ed] text-[#c2410c] ring-[#fed7aa]"
-                        : "bg-[#f0fdf4] text-[#15803d] ring-[#bbf7d0]"
-                  }`}
-                >
-                  {isTie ? (
-                    <SplitBadge />
-                  ) : consensusIsGenerated ? (
-                    <WarnBadge />
-                  ) : (
-                    <CheckBadge />
-                  )}
-                  <span>
-                    {isTie
-                      ? "Split Decision"
-                      : consensusIsGenerated
-                        ? "Likely Generated"
-                        : "Likely Real"}
-                  </span>
-                  <span className="ml-1 font-mono text-[11px] font-semibold opacity-75">
-                    {isTie
-                      ? `(${realCount} Real • ${generatedCount} Gen)`
-                      : `(${consensusIsGenerated ? generatedCount : realCount}/${successResults.length})`}
-                  </span>
-                </div>
-              )}
-
-              {/* Skeleton Consensus Pill saat loading */}
-              {isPredicting && (
-                <div className="h-8 w-44 animate-pulse rounded-full bg-[#e6e9f2]" />
-              )}
-            </div>
-
-            {isPredicting ? (
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {Array.from({ length: skeletonCount }).map((_, idx) => (
-                  <div
-                    key={`skeleton-${idx}`}
-                    className="rounded-xl bg-white p-4 shadow-[0_2px_10px_rgba(15,23,42,0.03)] ring-1 ring-[#e6e9f2]"
+          {/* BOTTOM ROW: Step 3 (Hidden until analyzing or results exist) */}
+          {showResultsSection && (
+            <div
+              ref={resultsRef}
+              className="border-t border-[#eceef5] bg-[#f8f9fd] p-6 sm:p-7"
+            >
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-3">
+                  <span
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-[12px] font-bold transition-colors ${
+                      step3Done
+                        ? "bg-[#16a34a] text-white"
+                        : "bg-[#5b50f0] text-white"
+                    }`}
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0 flex-1 space-y-2">
-                        <div className="h-3.5 w-3/4 animate-pulse rounded-md bg-[#e6e9f2]" />
-                        <div className="h-2.5 w-1/3 animate-pulse rounded-md bg-[#eef0f6]" />
-                      </div>
-                      <div className="h-5 w-12 shrink-0 animate-pulse rounded-full bg-[#e6e9f2]" />
-                    </div>
-                    <div className="mt-4 space-y-2">
-                      <div className="flex items-center justify-between">
-                        <div className="h-2.5 w-16 animate-pulse rounded-md bg-[#eef0f6]" />
-                        <div className="h-2.5 w-10 animate-pulse rounded-md bg-[#e6e9f2]" />
-                      </div>
-                      <div className="h-1.5 w-full animate-pulse rounded-full bg-[#eef0f6]" />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : sortedResults.length === 0 ? (
-              <div className="flex min-h-[120px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#d5dae8] bg-white/70 px-6 py-8 text-center">
-                <p className="text-[14px] font-semibold text-[#4a5064]">
-                  No results yet
-                </p>
-                <p className="mt-1 text-[12.5px] text-[#808699]">
-                  Complete Step 1 and Step 2, then click{" "}
-                  <span className="font-semibold text-[#5b50f0]">
-                    Analyze Image
+                    {step3Done ? "✓" : "3"}
                   </span>
-                  .
-                </p>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {sortedResults.map((result, index) => {
-                  const isSuccess = result.status === "success";
-                  const { isProbabilistic, isBinaryOutput, isNA } =
-                    classifyResult(result);
-                  const isGenerated =
-                    isSuccess && isGeneratedLabel(result.predicted_label);
-                  const displayLabel = resolveClassLabel(
-                    result.predicted_label,
-                  );
-                  const confidencePct =
-                    isProbabilistic && result.confidence !== null
-                      ? Math.round(result.confidence * 1000) / 10
-                      : null;
+                  <div>
+                    <h3 className="text-[15px] font-bold text-[#151a2d]">
+                      Prediction Results
+                    </h3>
+                    <p className="text-[12px] text-[#73798c]">
+                      {isPredicting
+                        ? `Analyzing with ${skeletonCount} model${skeletonCount > 1 ? "s" : ""}...`
+                        : ``}
+                    </p>
+                  </div>
+                </div>
 
-                  return (
+                {/* Compact Consensus Pill */}
+                {!isPredicting && successResults.length > 0 && (
+                  <div
+                    className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-bold ring-1 ${
+                      isTie
+                        ? "bg-[#f1f5f9] text-[#475569] ring-[#cbd5e1]"
+                        : consensusIsGenerated
+                          ? "bg-[#fff7ed] text-[#c2410c] ring-[#fed7aa]"
+                          : "bg-[#f0fdf4] text-[#15803d] ring-[#bbf7d0]"
+                    }`}
+                  >
+                    {isTie ? (
+                      <SplitBadge />
+                    ) : consensusIsGenerated ? (
+                      <WarnBadge />
+                    ) : (
+                      <CheckBadge />
+                    )}
+                    <span>
+                      {isTie
+                        ? "Split Decision"
+                        : consensusIsGenerated
+                          ? "Likely Generated"
+                          : "Likely Real"}
+                    </span>
+                    <span className="ml-1 font-mono text-[11px] font-semibold opacity-75">
+                      {isTie
+                        ? `(${realCount} Real • ${generatedCount} Gen)`
+                        : `(${consensusIsGenerated ? generatedCount : realCount}/${successResults.length})`}
+                    </span>
+                  </div>
+                )}
+
+                {/* Skeleton Consensus Pill saat loading */}
+                {isPredicting && (
+                  <div className="h-8 w-44 animate-pulse rounded-full bg-[#e6e9f2]" />
+                )}
+              </div>
+
+              {isPredicting ? (
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  {Array.from({ length: skeletonCount }).map((_, idx) => (
                     <div
-                      key={`${result.experiment_id}-${index}`}
-                      className={`rounded-xl p-4 ring-1 transition-all ${
-                        isNA
-                          ? "bg-[#f1f3f8] opacity-80 ring-[#dde1ec]"
-                          : isBinaryOutput
-                            ? "bg-[#f8fafc] ring-[#e2e8f0]"
-                            : "bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)] ring-[#e6e9f2]"
-                      }`}
+                      key={`skeleton-${idx}`}
+                      className="rounded-xl bg-white p-4 shadow-[0_2px_10px_rgba(15,23,42,0.03)] ring-1 ring-[#e6e9f2]"
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <p
-                            className={`truncate text-[13.5px] font-bold ${
-                              isNA ? "text-[#6b7184]" : "text-[#151a2d]"
-                            }`}
-                          >
-                            {prettifyModelName(result.model_name)}
-                          </p>
-                          <p className="truncate font-mono text-[10.5px] text-[#808699]">
-                            {result.inference_time_ms.toFixed(1)} ms
-                          </p>
+                        <div className="min-w-0 flex-1 space-y-2">
+                          <div className="h-3.5 w-3/4 animate-pulse rounded-md bg-[#e6e9f2]" />
+                          <div className="h-2.5 w-1/3 animate-pulse rounded-md bg-[#eef0f6]" />
                         </div>
+                        <div className="h-5 w-12 shrink-0 animate-pulse rounded-full bg-[#e6e9f2]" />
+                      </div>
+                      <div className="mt-4 space-y-2">
+                        <div className="flex items-center justify-between">
+                          <div className="h-2.5 w-16 animate-pulse rounded-md bg-[#eef0f6]" />
+                          <div className="h-2.5 w-10 animate-pulse rounded-md bg-[#e6e9f2]" />
+                        </div>
+                        <div className="h-1.5 w-full animate-pulse rounded-full bg-[#eef0f6]" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  {sortedResults.map((result, index) => {
+                    const isSuccess = result.status === "success";
+                    const { isProbabilistic, isBinaryOutput, isNA } =
+                      classifyResult(result);
+                    const isGenerated =
+                      isSuccess && isGeneratedLabel(result.predicted_label);
+                    const displayLabel = resolveClassLabel(
+                      result.predicted_label,
+                    );
+                    const confidencePct =
+                      isProbabilistic && result.confidence !== null
+                        ? Math.round(result.confidence * 1000) / 10
+                        : null;
+
+                    return (
+                      <div
+                        key={`${result.experiment_id}-${index}`}
+                        className={`rounded-xl p-4 ring-1 transition-all ${
+                          isNA
+                            ? "bg-[#f1f3f8] opacity-80 ring-[#dde1ec]"
+                            : isBinaryOutput
+                              ? "bg-[#f8fafc] ring-[#e2e8f0]"
+                              : "bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)] ring-[#e6e9f2]"
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <p
+                              className={`truncate text-[13.5px] font-bold ${
+                                isNA ? "text-[#6b7184]" : "text-[#151a2d]"
+                              }`}
+                            >
+                              {prettifyModelName(result.model_name)}
+                            </p>
+                            <p className="truncate font-mono text-[10.5px] text-[#808699]">
+                              {result.inference_time_ms.toFixed(1)} ms
+                            </p>
+                          </div>
+                          {isSuccess ? (
+                            <span
+                              className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                                isNA
+                                  ? "bg-[#e2e5ee] text-[#6b7184]"
+                                  : isBinaryOutput
+                                    ? isGenerated
+                                      ? "bg-[#ffedd5]/80 text-[#9a3412] ring-1 ring-[#fed7aa]/70"
+                                      : "bg-[#dcfce7]/80 text-[#166534] ring-1 ring-[#bbf7d0]/70"
+                                    : isGenerated
+                                      ? "bg-[#ffedd5] text-[#9a3412]"
+                                      : "bg-[#dcfce7] text-[#166534]"
+                              }`}
+                            >
+                              {isNA ? "N/A" : displayLabel}
+                            </span>
+                          ) : (
+                            <span className="shrink-0 rounded-full bg-[#fee2e2] px-2.5 py-0.5 text-[11px] font-bold text-[#991b1b]">
+                              Error
+                            </span>
+                          )}
+                        </div>
+
                         {isSuccess ? (
-                          <span
-                            className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                              isNA
-                                ? "bg-[#e2e5ee] text-[#6b7184]"
-                                : isBinaryOutput
-                                  ? isGenerated
-                                    ? "bg-[#ffedd5]/80 text-[#9a3412] ring-1 ring-[#fed7aa]/70"
-                                    : "bg-[#dcfce7]/80 text-[#166534] ring-1 ring-[#bbf7d0]/70"
-                                  : isGenerated
-                                    ? "bg-[#ffedd5] text-[#9a3412]"
-                                    : "bg-[#dcfce7] text-[#166534]"
-                            }`}
-                          >
-                            {isNA ? "N/A" : displayLabel}
-                          </span>
+                          isBinaryOutput ? null : (
+                            <div className="mt-3">
+                              <div className="mb-1.5 flex items-center justify-between text-[11.5px]">
+                                <span
+                                  className={
+                                    isNA ? "text-[#808699]" : "text-[#73798c]"
+                                  }
+                                >
+                                  {displayLabel}
+                                </span>
+                                <span
+                                  className={`font-mono font-bold ${
+                                    isNA
+                                      ? "text-[#808699]"
+                                      : isGenerated
+                                        ? "text-[#c2410c]"
+                                        : "text-[#15803d]"
+                                  }`}
+                                >
+                                  {confidencePct !== null
+                                    ? `${confidencePct.toFixed(1)}%`
+                                    : "N/A"}
+                                </span>
+                              </div>
+                              {confidencePct !== null ? (
+                                <div className="h-1.5 overflow-hidden rounded-full bg-[#eef0f6]">
+                                  <div
+                                    className={`h-full rounded-full transition-all duration-500 ${
+                                      isGenerated
+                                        ? "bg-gradient-to-r from-[#f59e0b] to-[#ea580c]"
+                                        : "bg-gradient-to-r from-[#22c55e] to-[#15803d]"
+                                    }`}
+                                    style={{
+                                      width: `${Math.min(100, Math.max(0, confidencePct))}%`,
+                                    }}
+                                  />
+                                </div>
+                              ) : (
+                                <div className="h-1.5 overflow-hidden rounded-full bg-[#e2e5ee]" />
+                              )}
+                            </div>
+                          )
                         ) : (
-                          <span className="shrink-0 rounded-full bg-[#fee2e2] px-2.5 py-0.5 text-[11px] font-bold text-[#991b1b]">
-                            Error
-                          </span>
+                          <p className="mt-2.5 text-[12px] text-[#b91c1c]">
+                            {result.error_message}
+                          </p>
                         )}
                       </div>
-
-                      {isSuccess ? (
-                        isBinaryOutput ? null : (
-                          <div className="mt-3">
-                            <div className="mb-1.5 flex items-center justify-between text-[11.5px]">
-                              <span
-                                className={
-                                  isNA ? "text-[#808699]" : "text-[#73798c]"
-                                }
-                              >
-                                {displayLabel}
-                              </span>
-                              <span
-                                className={`font-mono font-bold ${
-                                  isNA
-                                    ? "text-[#808699]"
-                                    : isGenerated
-                                      ? "text-[#c2410c]"
-                                      : "text-[#15803d]"
-                                }`}
-                              >
-                                {confidencePct !== null
-                                  ? `${confidencePct.toFixed(1)}%`
-                                  : "N/A"}
-                              </span>
-                            </div>
-                            {confidencePct !== null ? (
-                              <div className="h-1.5 overflow-hidden rounded-full bg-[#eef0f6]">
-                                <div
-                                  className={`h-full rounded-full transition-all duration-500 ${
-                                    isGenerated
-                                      ? "bg-gradient-to-r from-[#f59e0b] to-[#ea580c]"
-                                      : "bg-gradient-to-r from-[#22c55e] to-[#15803d]"
-                                  }`}
-                                  style={{
-                                    width: `${Math.min(100, Math.max(0, confidencePct))}%`,
-                                  }}
-                                />
-                              </div>
-                            ) : (
-                              <div className="h-1.5 overflow-hidden rounded-full bg-[#e2e5ee]" />
-                            )}
-                          </div>
-                        )
-                      ) : (
-                        <p className="mt-2.5 text-[12px] text-[#b91c1c]">
-                          {result.error_message}
-                        </p>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </section>
