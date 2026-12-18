@@ -431,6 +431,19 @@ const LiveCheckSection: React.FC = () => {
     }
   }, [isPredicting]);
 
+  // Setelah scan selesai, scroll halus ke bagian hasil (Conclusion di paling atas)
+  useEffect(() => {
+    if (!isPredicting && results.length > 0) {
+      const timer = setTimeout(() => {
+        resultsRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }, 150);
+      return () => clearTimeout(timer);
+    }
+  }, [isPredicting, results.length]);
+
   // Klasifikasi jenis output per hasil prediksi
   const classifyResult = (r: PredictionResponse) => {
     if (r.status !== "success") {
@@ -485,6 +498,13 @@ const LiveCheckSection: React.FC = () => {
   const realCount = successResults.length - generatedCount;
   const isTie = generatedCount === realCount;
   const consensusIsGenerated = generatedCount > realCount;
+
+  // Kesimpulan simpel untuk orang awam: Real / AI-generated / Not sure
+  const conclusionHeadline = isTie
+    ? "This photo could be AI or real"
+    : consensusIsGenerated
+      ? "This photo is AI-generated"
+      : "This photo is real";
 
   const step1Done = Boolean(selectedFile);
   const step2Done = selectedIds.length > 0;
@@ -787,7 +807,7 @@ const LiveCheckSection: React.FC = () => {
           {showResultsSection && (
             <div
               ref={resultsRef}
-              className="rounded-[20px] border border-white/80 bg-[#f8f9fd] p-6 shadow-[0_12px_32px_-12px_rgba(40,45,95,0.14),0_2px_8px_rgba(40,45,95,0.04)] ring-1 ring-[#151a2d]/[0.06] sm:p-7"
+              className="scroll-mt-6 rounded-[20px] border border-white/80 bg-[#f8f9fd] p-6 shadow-[0_12px_32px_-12px_rgba(40,45,95,0.14),0_2px_8px_rgba(40,45,95,0.04)] ring-1 ring-[#151a2d]/[0.06] sm:p-7"
             >
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
@@ -807,22 +827,29 @@ const LiveCheckSection: React.FC = () => {
                     <p className="text-[12px] text-[#73798c]">
                       {isPredicting
                         ? `Analyzing with ${skeletonCount} model${skeletonCount > 1 ? "s" : ""}...`
-                        : `Showing output from ${sortedResults.length} model${sortedResults.length > 1 ? "s" : ""} • Sorted by highest confidence`}
+                        : ``}
                     </p>
                   </div>
                 </div>
 
-                {/* Compact Consensus Pill */}
-                {!isPredicting && successResults.length > 0 && (
-                  <div
-                    className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-bold ring-1 ${
-                      isTie
-                        ? "bg-[#f1f5f9] text-[#475569] ring-[#cbd5e1]"
-                        : consensusIsGenerated
-                          ? "bg-[#fff7ed] text-[#c2410c] ring-[#fed7aa]"
-                          : "bg-[#f0fdf4] text-[#15803d] ring-[#bbf7d0]"
-                    }`}
-                  >
+                {/* Skeleton Consensus Pill saat loading */}
+                {isPredicting && (
+                  <div className="h-8 w-44 animate-pulse rounded-full bg-[#e6e9f2]" />
+                )}
+              </div>
+
+              {/* Conclusion — di atas, simpel: Real / AI-generated / Not sure */}
+              {!isPredicting && successResults.length > 0 && (
+                <div
+                  className={`mb-5 flex items-center gap-4 rounded-2xl border px-5 py-4 ${
+                    isTie
+                      ? "border-[#cbd5e1] bg-[#f1f5f9]"
+                      : consensusIsGenerated
+                        ? "border-[#fed7aa] bg-[#fff7ed]"
+                        : "border-[#bbf7d0] bg-[#f0fdf4]"
+                  }`}
+                >
+                  <div className="shrink-0 scale-125">
                     {isTie ? (
                       <SplitBadge />
                     ) : consensusIsGenerated ? (
@@ -830,26 +857,22 @@ const LiveCheckSection: React.FC = () => {
                     ) : (
                       <CheckBadge />
                     )}
-                    <span>
-                      {isTie
-                        ? "Split Decision"
-                        : consensusIsGenerated
-                          ? "Likely Generated"
-                          : "Likely Real"}
-                    </span>
-                    <span className="ml-1 font-mono text-[11px] font-semibold opacity-75">
-                      {isTie
-                        ? `(${realCount} Real • ${generatedCount} Gen)`
-                        : `(${consensusIsGenerated ? generatedCount : realCount}/${successResults.length})`}
-                    </span>
                   </div>
-                )}
-
-                {/* Skeleton Consensus Pill saat loading */}
-                {isPredicting && (
-                  <div className="h-8 w-44 animate-pulse rounded-full bg-[#e6e9f2]" />
-                )}
-              </div>
+                  <div className="min-w-0">
+                    <h4
+                      className={`text-[26px] font-extrabold leading-none tracking-[-0.5px] ${
+                        isTie
+                          ? "text-[#334155]"
+                          : consensusIsGenerated
+                            ? "text-[#9a3412]"
+                            : "text-[#166534]"
+                      }`}
+                    >
+                      {conclusionHeadline}
+                    </h4>
+                  </div>
+                </div>
+              )}
 
               {isPredicting ? (
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
