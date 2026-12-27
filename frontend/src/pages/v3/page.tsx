@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   Bot, CheckCircle2, Cpu, HelpCircle, ImagePlus, PlusCircle, RefreshCw,
   ScanEye, ScanFace, SearchCheck, ShieldCheck, Upload, UploadCloud,
@@ -347,14 +348,6 @@ function KlasifikasiSection() {
   );
 }
 
-const NAV_LINKS = [
-  ["#produk", "Produk"],
-  ["#klasifikasi", "Cara Kerja"],
-  ["#teknologi", "Teknologi"],
-  ["#harga", "Harga"],
-  ["#faq", "FAQ"],
-];
-
 export default function KlaifikiPage() {
   const scrollToSection = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -375,11 +368,9 @@ export default function KlaifikiPage() {
         </a>
 
         <nav className="hidden md:flex items-center gap-8 text-[15px] font-medium text-zinc-600">
-          {NAV_LINKS.map(([href, text]) => (
-            <a key={href} href={href} className="hover:text-zinc-900 transition-colors">
-              {text}
-            </a>
-          ))}
+          <Link to="/arsitektur" className="hover:text-zinc-900 transition-colors">
+            Arsitektur
+          </Link>
         </nav>
 
         <div className="flex items-center gap-3">

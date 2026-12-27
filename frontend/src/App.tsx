@@ -7,6 +7,7 @@ import ComparisonHero from './pages/ComparisonHero/ComparisonHero';
 import ComparisonTest from './pages/comparisonTest/ComparisonTest';
 import Comparisonv2 from './pages/CompariosnV2/Comparisonv2';
 import KlaifikiPage from './pages/v3/page';
+import ArsitekturPage from './pages/Arsitektur/ArsitekturPage';
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
         <Route path="comparisonv2/test" element={<ComparisonTest />} />
         <Route path="experiments/:experimentId" element={<ExperimentDetailPage />} />
         <Route path="v3" element={<KlaifikiPage />} />
+        <Route path="arsitektur" element={<ArsitekturPage />} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Route>
     </Routes>
