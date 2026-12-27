@@ -16,10 +16,6 @@ import {
   PlusCircle,
   ScanEye,
 } from "lucide-react";
-import { Source_Serif_4 } from "next/font/google";
-
-const sourceSerif = Source_Serif_4({ subsets: ["latin"] });
-const FONT_STACK = `${sourceSerif.style.fontFamily}, Georgia, serif`;
 
 interface ModelOption {
   id: string;
@@ -160,7 +156,7 @@ export default function KlaifikiPage() {
 
   return (
     <div
-      style={{ fontFamily: FONT_STACK }}
+      style={{ fontFamily: "Inter, sans-serif" }}
       className="min-h-screen bg-white text-zinc-900 overflow-x-hidden selection:bg-zinc-200 selection:text-zinc-900"
     >
       {/* Navbar */}
