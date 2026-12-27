@@ -3,4 +3,8 @@ const classLabels: Record<string, string> = {
   '1': 'Generated',
 };
 
-export const formatClassLabel = (label: string): string => classLabels[label] ?? label;
+export const formatClassLabel = (label: string | null | undefined): string => {
+  if (label === null || label === undefined) return "Tidak diketahui";
+  const key = String(label).trim();
+  return classLabels[key] ?? key;
+};
