@@ -713,26 +713,13 @@ export default function KlaifikiPage() {
         </a>
 
         <nav className="hidden md:flex items-center gap-8 text-[15px] font-medium text-zinc-600">
-          <Link to="/arsitektur" className="hover:text-zinc-900 transition-colors">
+          <Link
+            to="/arsitektur"
+            className="hover:text-zinc-900 transition-colors"
+          >
             Arsitektur
           </Link>
         </nav>
-
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2 text-sm font-medium border border-zinc-200 rounded-full hover:bg-zinc-50 transition-colors cursor-pointer"
-          >
-            Masuk
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollToSection("klasifikasi")}
-            className="inline-flex items-center justify-center px-5 py-2 text-sm font-medium text-white bg-zinc-900 rounded-full hover:bg-black transition-colors cursor-pointer shadow-sm"
-          >
-            Coba Gratis
-          </button>
-        </div>
       </header>
 
       {/* Section atas: murni putih bersih tanpa glow */}
