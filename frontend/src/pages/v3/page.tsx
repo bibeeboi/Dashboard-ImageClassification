@@ -16,7 +16,6 @@ import {
   ScanFace,
   SearchCheck,
   ShieldCheck,
-  Sparkles,
   Upload,
   UploadCloud,
 } from "lucide-react";
@@ -69,7 +68,7 @@ function StepTitle({
 
   return (
     <div className="mb-4 flex items-center gap-3">
-      <span className="w-10 h-10 shrink-0 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-600 flex items-center justify-center">
+      <span className="w-10 h-10 shrink-0 rounded-xl bg-zinc-100 border border-zinc-200 text-zinc-900 flex items-center justify-center">
         <Icon className="w-5 h-5" />
       </span>
       <div className="min-w-0">
@@ -168,7 +167,6 @@ function ResultSkeleton({
       </p>
 
       <div aria-hidden="true" className="grid gap-4 md:grid-cols-2 items-start">
-        {/* Skeleton kesimpulan, gambar asli sambil "dipindai" */}
         <div className="rounded-2xl border-2 border-zinc-200 bg-white overflow-hidden">
           <div className="relative h-56 bg-zinc-100 overflow-hidden">
             {preview && (
@@ -190,7 +188,6 @@ function ResultSkeleton({
           </div>
         </div>
 
-        {/* Skeleton kartu per model, muncul bergantian */}
         <div className="space-y-3">
           {Array.from({ length: count }, (_, i) => (
             <div
@@ -325,6 +322,7 @@ function ResultCard({ result }: { result: PredictionResponse }) {
 
 function KlasifikasiSection() {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const resultSectionRef = useRef<HTMLDivElement>(null);
   const { data: bestData, isLoading, isError } = useBestExperiments();
   const models = bestData?.data ?? [];
   const predictSingle = usePredictSingle();
@@ -337,17 +335,26 @@ function KlasifikasiSection() {
   const [results, setResults] = useState<PredictionResponse[]>([]);
   const [error, setError] = useState<string | null>(null);
 
-  // Semua model terpilih secara default: yang dicatat hanya yang dilepas
   const selectedIds = models
     .filter((m) => !deselected.has(m.experiment_id))
     .map((m) => m.experiment_id);
   const canAnalyze = !!file && selectedIds.length > 0 && !isPredicting;
+  const showResults = isPredicting || results.length > 0;
 
   useEffect(() => {
     return () => {
       if (preview) URL.revokeObjectURL(preview);
     };
   }, [preview]);
+
+  useEffect(() => {
+    if (isPredicting && resultSectionRef.current) {
+      resultSectionRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  }, [isPredicting]);
 
   const selectFile = (next?: File) => {
     if (!next || isPredicting) return;
@@ -407,7 +414,7 @@ function KlasifikasiSection() {
   return (
     <section
       id="klasifikasi"
-      className="relative isolate overflow-hidden w-full bg-[#f8fbf9] text-zinc-900 py-16 sm:py-20 px-4 sm:px-6 border-t border-zinc-200/60"
+      className="relative isolate overflow-hidden w-full bg-white text-zinc-900 py-16 sm:py-20 px-4 sm:px-6 border-t border-zinc-200/60"
     >
       <div
         aria-hidden="true"
@@ -435,7 +442,7 @@ function KlasifikasiSection() {
                 <React.Fragment key={label}>
                   {i > 0 && <ArrowRight className="w-4 h-4 text-zinc-300" />}
                   <span className="inline-flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-md bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <span className="w-6 h-6 rounded-md bg-zinc-100 border border-zinc-200 text-zinc-900 flex items-center justify-center">
                       <Icon className="w-3.5 h-3.5" />
                     </span>
                     {label}
@@ -622,71 +629,71 @@ function KlasifikasiSection() {
             </button>
           </div>
 
-          {/* Card 3: Hasil Analisis */}
-          <div className={`${card} lg:col-span-2`}>
-            <div aria-live="polite">
-              <StepTitle
-                number="3"
-                subtitle={
-                  results.length > 0 && file
-                    ? `Format: ${file.type === "image/png" ? "PNG" : "JPG"} · ${(
-                        file.size /
-                        (1024 * 1024)
-                      ).toFixed(2)} MB · ${results.length} Model Digunakan`
-                    : undefined
-                }
-                badge={
-                  results.length > 0 ? (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-[10px] font-semibold">
-                      <CheckCircle2 className="w-3 h-3" />
-                      Analisis Selesai
-                    </span>
-                  ) : undefined
-                }
-              >
-                Hasil Analisis
-              </StepTitle>
+          {/* Card 3: Hasil Analisis — tampil hanya saat menganalisis atau ada hasil */}
+          {showResults && (
+            <div
+              ref={resultSectionRef}
+              className={`${card} lg:col-span-2 scroll-mt-6`}
+            >
+              <div aria-live="polite">
+                <StepTitle
+                  number="3"
+                  subtitle={
+                    results.length > 0 && file
+                      ? `Format: ${file.type === "image/png" ? "PNG" : "JPG"} · ${(
+                          file.size /
+                          (1024 * 1024)
+                        ).toFixed(2)} MB · ${results.length} Model Digunakan`
+                      : undefined
+                  }
+                  badge={
+                    results.length > 0 ? (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-[10px] font-semibold">
+                        <CheckCircle2 className="w-3 h-3" />
+                        Analisis Selesai
+                      </span>
+                    ) : undefined
+                  }
+                >
+                  Hasil Analisis
+                </StepTitle>
 
-              {isPredicting ? (
-                <ResultSkeleton preview={preview} count={selectedIds.length} />
-              ) : results.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-zinc-200 bg-zinc-50/50 p-10 text-center">
-                  <SearchCheck className="w-7 h-7 text-zinc-300 mx-auto mb-2" />
-                  <p className="text-xs sm:text-sm font-medium text-zinc-500">
-                    Unggah gambar lalu klik Mulai Klasifikasi untuk melihat
-                    hasil analisis.
-                  </p>
-                </div>
-              ) : (
-                <div className="grid gap-6 md:grid-cols-2 items-stretch">
-                  <VerdictSummary results={results} preview={preview} />
-                  <div className="flex flex-col">
-                    <p className="text-xs font-semibold text-zinc-700 mb-2.5">
-                      Rincian Analisis Per Model
-                    </p>
-                    <div className="space-y-2.5 flex-1">
-                      {results.map((r) => (
-                        <ResultCard key={r.experiment_id} result={r} />
-                      ))}
-                    </div>
-                    {consensusKind && (
-                      <div className="mt-3.5 rounded-xl border border-zinc-200/80 bg-zinc-50/80 px-3.5 py-2.5 flex items-center gap-2 text-xs text-zinc-600">
-                        <CheckCircle2
-                          className={`w-4 h-4 shrink-0 ${VERDICTS[consensusKind].text}`}
-                        />
-                        <span>
-                          Hasil Konsensus:{" "}
-                          <strong className={VERDICTS[consensusKind].text}>
-                            {VERDICTS[consensusKind].title}
-                          </strong>
-                        </span>
+                {isPredicting ? (
+                  <ResultSkeleton
+                    preview={preview}
+                    count={selectedIds.length}
+                  />
+                ) : (
+                  <div className="grid gap-6 md:grid-cols-2 items-stretch">
+                    <VerdictSummary results={results} preview={preview} />
+                    <div className="flex flex-col">
+                      <p className="text-xs font-semibold text-zinc-700 mb-2.5">
+                        Rincian Analisis Per Model
+                      </p>
+                      <div className="space-y-2.5 flex-1">
+                        {results.map((r) => (
+                          <ResultCard key={r.experiment_id} result={r} />
+                        ))}
                       </div>
-                    )}
+                      {consensusKind && (
+                        <div className="mt-3.5 rounded-xl border border-zinc-200/80 bg-zinc-50/80 px-3.5 py-2.5 flex items-center gap-2 text-xs text-zinc-600">
+                          <CheckCircle2
+                            className={`w-4 h-4 shrink-0 ${VERDICTS[consensusKind].text}`}
+                          />
+                          <span>
+                            Hasil Konsensus:{" "}
+                            <strong className={VERDICTS[consensusKind].text}>
+                              {VERDICTS[consensusKind].title}
+                            </strong>
+                          </span>
+                        </div>
+                      )}
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </section>
